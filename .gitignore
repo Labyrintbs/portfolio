@@ -1,0 +1,39 @@
+# Secrets & environment
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Node / Astro
+node_modules/
+dist/
+.astro/
+.pnpm-store/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.venv/
+
+# Generated indices & local caches (keep outside iCloud in ~/Downloads/portfolio-cache/)
+*.db
+*.sqlite
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+cache/
+
+# OS & editor
+.DS_Store
+.vscode/
+.idea/
+*.swp
+
+# Private / raw dumps (never commit)
+raw/
+private/
