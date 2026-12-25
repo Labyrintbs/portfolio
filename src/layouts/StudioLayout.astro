@@ -1,0 +1,207 @@
+---
+import '../styles/global.css';
+import { loadCatalog, loadUpdates, localizePath, type Lang } from '../lib/content';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description?: string;
+  activeNav?: 'work' | 'about' | 'updates' | 'privacy';
+  switchHref: string;
+}
+
+const { lang, title, description, activeNav = 'work', switchHref } = Astro.props;
+const catalog = loadCatalog();
+const updatesData = loadUpdates();
+const { profile } = catalog;
+
+const t = {
+  en: {
+    subtitle: 'Machine Learning Engineer in Paris',
+    stance: "I build ML systems that measure themselves, cite their sources, and refuse when they don't know.",
+    resume: 'Resume (PDF)',
+    agentSoon: 'Ask / Match JD (soon)',
+    updates: 'Updates',
+    allNotes: 'All notes →',
+    navWork: 'Selected work',
+    navAbout: 'About & experience',
+    navUpdates: 'Updates',
+    navPrivacy: 'Privacy & legal',
+    footerNote: 'No cookies · No trackers · Static HTML',
+  },
+  fr: {
+    subtitle: 'Ingénieur Machine Learning à Paris',
+    stance: "Je construis des systèmes ML qui se mesurent, citent leurs sources et refusent quand ils ne savent pas.",
+    resume: 'CV (PDF)',
+    agentSoon: 'Agent / Match offre (bientôt)',
+    updates: 'Actualités',
+    allNotes: 'Toutes les notes →',
+    navWork: 'Projets',
+    navAbout: 'Parcours',
+    navUpdates: 'Actualités',
+    navPrivacy: 'Confidentialité & mentions',
+    footerNote: 'Sans cookies · Sans traceurs · HTML statique',
+  },
+}[lang];
+
+const pageDesc = description ?? profile.summary[lang];
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={pageDesc} />
+  </head>
+  <body>
+    <div class="studio-shell">
+      <!-- Fixed Left Personal Rail (Cool Daylight White #F8FAFC) -->
+      <aside class="studio-rail">
+        <div class="rail-top">
+          <div class="rail-header">
+            <div>
+              <a href={localizePath(lang, '/')} class="brand-name">{profile.name}</a>
+              <p class="brand-subtitle">{t.subtitle}</p>
+            </div>
+            <a href={switchHref} class="lang-pill" aria-label={lang === 'en' ? 'Switch to French' : 'Passer en anglais'}>
+              {lang === 'en' ? 'EN · FR' : 'FR · EN'}
+            </a>
+          </div>
+
+          <p class="rail-bio">{t.stance}</p>
+
+          <div class="rail-actions">
+            <a href={lang === 'fr' ? '/cv_fr.pdf' : '/cv.pdf'} class="btn-primary" target="_blank" rel="noopener">{t.resume}</a>
+            <span class="btn-secondary" title="Portfolio Agent & MCP server — Stage 4">{t.agentSoon}</span>
+          </div>
+
+          <div class="rail-links">
+            <a href={profile.github} target="_blank" rel="noopener">GitHub ↗</a>
+            <a href={profile.linkedin} target="_blank" rel="noopener">LinkedIn ↗</a>
+            <a href="https://droit.hongmingfang.fr" target="_blank" rel="noopener">droit.hongmingfang.fr ↗</a>
+          </div>
+        </div>
+
+        <!-- Featured Demo / Video Clip Slot + Updates (desktop rail; accessible via Updates nav on mobile) -->
+        <div class="rail-desktop-extras">
+          <div>
+            <p class="rail-section-label">{updatesData.featured_slot.label[lang]}</p>
+            <div class="featured-box">
+              {updatesData.featured_slot.mode === 'video' && updatesData.featured_slot.video_src ? (
+                <video
+                  class="featured-video"
+                  controls
+                  preload="metadata"
+                  poster={updatesData.featured_slot.video_poster ?? undefined}
+                >
+                  <source src={updatesData.featured_slot.video_src} type="video/mp4" />
+                </video>
+              ) : (
+                <canvas id="synthetic-3d" width="280" height="118" class="featured-canvas" aria-label="Interactive synthetic 3D point cloud"></canvas>
+              )}
+              <div class="featured-caption">{updatesData.featured_slot.caption[lang]}</div>
+            </div>
+          </div>
+
+          <!-- Chronological Updates Stream -->
+          <div>
+            <div class="updates-header">
+              <span class="rail-section-label" style="margin:0;">{t.updates}</span>
+              <a href={localizePath(lang, '/updates/')} style="font-size:0.78rem; color:var(--muted);">{t.allNotes}</a>
+            </div>
+            <div class="updates-list">
+              {updatesData.updates.slice(0, 4).map((u) => (
+                <div class="update-item">
+                  <div class="update-date">{u.date[lang]}</div>
+                  <div class="update-text">
+                    {u.text[lang]}
+                    {u.link && (
+                      <>
+                        {' '}
+                        <a href={u.link.href} target="_blank" rel="noopener" style="font-style:italic;">
+                          {u.link.label[lang]}
+                        </a>
+                      </>
+                    )}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Right Open Book Page (#FFFFFF) -->
+      <main class="studio-main">
+        <header class="main-topbar">
+          <nav class="main-nav" aria-label="Main navigation">
+            <a href={localizePath(lang, '/')} class={activeNav === 'work' ? 'active' : ''}>{t.navWork}</a>
+            <a href={localizePath(lang, '/about/')} class={activeNav === 'about' ? 'active' : ''}>{t.navAbout}</a>
+            <a href={localizePath(lang, '/updates/')} class={activeNav === 'updates' ? 'active' : ''}>{t.navUpdates}</a>
+          </nav>
+          <slot name="topbar-right" />
+        </header>
+
+        <slot />
+
+        <footer class="site-footer">
+          <span>{t.footerNote}</span>
+          <a href={localizePath(lang, '/privacy/')}>{t.navPrivacy}</a>
+        </footer>
+      </main>
+    </div>
+
+    <script is:inline>
+      // Lightweight 100% synthetic mathematical torus-knot point cloud (zero external data).
+      (function () {
+        const canvas = document.getElementById('synthetic-3d');
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return;
+        const pts = [];
+        for (let i = 0; i < 130; i++) {
+          const u = (i / 130) * Math.PI * 2;
+          const r = Math.cos(3 * u) + 2.1;
+          pts.push({
+            x: r * Math.cos(2 * u) * 18,
+            y: r * Math.sin(2 * u) * 18,
+            z: -Math.sin(3 * u) * 22,
+            dark: i % 3 === 0,
+          });
+        }
+        let ay = 0, ax = 0.35, ty = 0, tx = 0.35;
+        canvas.addEventListener('mousemove', function (e) {
+          const rc = canvas.getBoundingClientRect();
+          ty = ((e.clientX - rc.left) / rc.width - 0.5) * 2.2;
+          tx = ((e.clientY - rc.top) / rc.height - 0.5) * 1.4;
+        });
+        function tick() {
+          ay += 0.007 + (ty - ay) * 0.03;
+          ax += (tx - ax) * 0.04;
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          const cx = canvas.width / 2;
+          const cy = canvas.height / 2;
+          const cy1 = Math.cos(ay), sy1 = Math.sin(ay);
+          const cx1 = Math.cos(ax), sx1 = Math.sin(ax);
+          for (let i = 0; i < pts.length; i++) {
+            const pt = pts[i];
+            const x1 = pt.x * cy1 - pt.z * sy1;
+            const z1 = pt.x * sy1 + pt.z * cy1;
+            const y2 = pt.y * cx1 - z1 * sx1;
+            const z2 = pt.y * sx1 + z1 * cx1;
+            const sc = 180 / (180 + z2);
+            ctx.globalAlpha = Math.max(0.22, Math.min(0.85, (z2 + 50) / 90));
+            ctx.fillStyle = pt.dark ? '#1E242B' : '#77828F';
+            ctx.beginPath();
+            ctx.arc(cx + x1 * sc, cy + y2 * sc, 1.65 * sc, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          requestAnimationFrame(tick);
+        }
+        tick();
+      })();
+    </script>
+  </body>
+</html>
