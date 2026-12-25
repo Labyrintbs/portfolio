@@ -21,9 +21,25 @@ Entry template:
   - Identified privacy red lines to exclude from git: personal contact details, student ID, residence permit status, `intern_report/` (DiliTrust NDA), `PRAT/Data/` (museum scans), `IMA_Project` clinical POLAR data, and `job-hunter/config/` + `data/`.
 - Commit: Stage 0 initial commit.
 
+## 2026-12-16: Stage 1 Astro static site build (Cool Daylight White + Charter Serif)
+- Change: built the bilingual (`EN` default at `/`, `FR` at `/fr/`) Astro 5 static site from `content/projects.yaml` and `content/updates.yaml` with Split-Screen Studio (`v2. Compact + Secondary Index`), Cool Daylight White palette (`#FFFFFF` / `#F8FAFC`), relaxed Charter Serif typography, Recruiter/Tech Lead toggle, interactive synthetic 3D point cloud in left rail, 4 cleared PRAT figures (`public/images/prat/`), 2-page public-safe `public/cv.pdf` (phone, raw email, and residence status stripped), `scripts/check_repo.py`, and GitHub Actions CI + Pages deploy workflows.
+- Why: ship a fast, zero-cookie, public-safe static portfolio independent of the VPS before building the MCP server (Stage 2) and Portfolio Agent (Stage 3–4).
+- Measured effect:
+  - `npm run build` (`ASTRO_TELEMETRY_DISABLED=1`): 20 static HTML pages built in `4.05 s` (10 EN + 10 FR: Home, About, Updates, Privacy, and 6 project case studies).
+  - `python3 scripts/check_repo.py`: `0` privacy violations, all required assets present (`public/cv.pdf` 2 pages / 131 KB, 4 PRAT PNGs totaling 325 KB).
+- Commit: pending Stage 1 review gate.
+
 ## 2026-12-16: Stage 0 scaffold (`CLAUDE.md`, `.gitignore`, `content/projects.yaml`)
 - Change: locked D1 (GitHub Pages, public repo `Labyrintbs/portfolio`), D2 (Astro + `FR/EN`), D3 (Option 1 tiered, 3 flagship + 3 secondary + 3 CV-level internships; `CIORL` and `french-learn` excluded), and D4 (single bilingual `content/projects.yaml`). Created `CLAUDE.md`, `.gitignore`, and `content/projects.yaml` with zero personal contact info, third-party names, or NDA data.
 - Why: establish a single public-safe source of truth before initializing Astro (Stage 1) and MCP ingestion (Stage 2).
 - Measured effect: 6 projects + 3 experience entries structured in `content/projects.yaml` (FR + EN); 0 third-party names or secrets present.
 - Commit: Stage 0 initial commit.
+
+## 2026-12-16: Stage 1 Astro static site build (Cool Daylight White + Charter Serif)
+- Change: built the bilingual (`EN` default at `/`, `FR` at `/fr/`) Astro 5 static site from `content/projects.yaml` and `content/updates.yaml` with Split-Screen Studio (`v2. Compact + Secondary Index`), Cool Daylight White palette (`#FFFFFF` / `#F8FAFC`), relaxed Charter Serif typography, Recruiter/Tech Lead toggle, interactive synthetic 3D point cloud in left rail, 4 cleared PRAT figures (`public/images/prat/`), 2-page public-safe `public/cv.pdf` (phone, raw email, and residence status stripped), `scripts/check_repo.py`, and GitHub Actions CI + Pages deploy workflows.
+- Why: ship a fast, zero-cookie, public-safe static portfolio independent of the VPS before building the MCP server (Stage 2) and Portfolio Agent (Stage 3–4).
+- Measured effect:
+  - `npm run build` (`ASTRO_TELEMETRY_DISABLED=1`): 20 static HTML pages built in `4.05 s` (10 EN + 10 FR: Home, About, Updates, Privacy, and 6 project case studies).
+  - `python3 scripts/check_repo.py`: `0` privacy violations, all required assets present (`public/cv.pdf` 2 pages / 131 KB, 4 PRAT PNGs totaling 325 KB).
+- Commit: pending Stage 1 review gate.
 
