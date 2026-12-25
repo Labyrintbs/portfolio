@@ -68,6 +68,7 @@ export interface CatalogData {
 
 export interface UpdateEntry {
   date: LocalizedText;
+  published?: boolean;
   tag: string;
   text: LocalizedText;
   link?: {
@@ -84,6 +85,7 @@ export interface UpdateEntry {
 
 export interface UpdatesData {
   featured_slot: {
+    enabled?: boolean;
     mode: 'synthetic_3d' | 'video';
     label: LocalizedText;
     caption: LocalizedText;
@@ -102,7 +104,11 @@ export function loadCatalog(): CatalogData {
 
 export function loadUpdates(): UpdatesData {
   const raw = fs.readFileSync(path.join(rootDir, 'content/updates.yaml'), 'utf-8');
-  return yaml.load(raw) as UpdatesData;
+  const data = yaml.load(raw) as UpdatesData;
+  return {
+    ...data,
+    updates: data.updates.filter((u) => u.published !== false),
+  };
 }
 
 export function getProjectImages(slug: string): Array<{ src: string; caption: LocalizedText }> {

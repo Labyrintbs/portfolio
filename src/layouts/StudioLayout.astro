@@ -86,24 +86,26 @@ const pageDesc = description ?? profile.summary[lang];
 
         <!-- Featured Demo / Video Clip Slot + Updates (desktop rail; accessible via Updates nav on mobile) -->
         <div class="rail-desktop-extras">
-          <div>
-            <p class="rail-section-label">{updatesData.featured_slot.label[lang]}</p>
-            <div class="featured-box">
-              {updatesData.featured_slot.mode === 'video' && updatesData.featured_slot.video_src ? (
-                <video
-                  class="featured-video"
-                  controls
-                  preload="metadata"
-                  poster={updatesData.featured_slot.video_poster ?? undefined}
-                >
-                  <source src={updatesData.featured_slot.video_src} type="video/mp4" />
-                </video>
-              ) : (
-                <canvas id="synthetic-3d" width="280" height="118" class="featured-canvas" aria-label="Interactive synthetic 3D point cloud"></canvas>
-              )}
-              <div class="featured-caption">{updatesData.featured_slot.caption[lang]}</div>
+          {updatesData.featured_slot.enabled !== false && (
+            <div>
+              <p class="rail-section-label">{updatesData.featured_slot.label[lang]}</p>
+              <div class="featured-box">
+                {updatesData.featured_slot.mode === 'video' && updatesData.featured_slot.video_src ? (
+                  <video
+                    class="featured-video"
+                    controls
+                    preload="metadata"
+                    poster={updatesData.featured_slot.video_poster ?? undefined}
+                  >
+                    <source src={updatesData.featured_slot.video_src} type="video/mp4" />
+                  </video>
+                ) : (
+                  <canvas id="synthetic-3d" width="280" height="118" class="featured-canvas" aria-label="Interactive synthetic 3D point cloud"></canvas>
+                )}
+                <div class="featured-caption">{updatesData.featured_slot.caption[lang]}</div>
+              </div>
             </div>
-          </div>
+          )}
 
           <!-- Chronological Updates Stream -->
           <div>

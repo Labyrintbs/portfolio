@@ -4,6 +4,7 @@
 #   2. Change `mode: "synthetic_3d"` below to `mode: "video"` and set `src: "/media/clip.mp4"`.
 
 featured_slot:
+  enabled: false # Set to true once you want to display the synthetic 3D sketch or a personal video clip
   mode: "synthetic_3d" # "synthetic_3d" | "video"
   label:
     en: "Interactive sketch"
@@ -41,6 +42,7 @@ updates:
   - date:
       en: "Photo slot"
       fr: "Espace photo"
+    published: false
     tag: "Photo"
     text:
       en: "Recent walks & travels — ready for your selected photos in public/media/."
@@ -50,6 +52,7 @@ updates:
   - date:
       en: "Video slot"
       fr: "Espace vidéo"
+    published: false
     tag: "Video"
     text:
       en: "Short personal montage cut for a friend — ready for your compressed clip in public/media/."
