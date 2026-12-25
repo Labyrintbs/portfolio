@@ -1,0 +1,19 @@
+---
+import ProjectView from '../../../components/ProjectView.astro';
+import { loadCatalog, type ProjectItem } from '../../../lib/content';
+
+export function getStaticPaths() {
+  const catalog = loadCatalog();
+  return catalog.projects.map((project) => ({
+    params: { slug: project.slug },
+    props: { project },
+  }));
+}
+
+interface Props {
+  project: ProjectItem;
+}
+
+const { project } = Astro.props;
+---
+<ProjectView lang="fr" project={project} />

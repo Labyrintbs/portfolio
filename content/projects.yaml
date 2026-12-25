@@ -1,7 +1,8 @@
 # Single source of truth for hongmingfang.fr (Astro) and api.hongmingfang.fr (MCP + Agent).
+# Synced with updated 1-page EN/FR CVs (2026-12-25).
 # Public-safe: no contact details, third-party personal names, student IDs, or NDA internals.
 
-schema_version: 1
+schema_version: 2
 
 profile:
   name: "Hongming Fang"
@@ -15,16 +16,16 @@ profile:
     en: "Machine Learning Engineer — LLM Systems, RAG Evaluation & Computer Vision"
     fr: "Ingénieur Machine Learning — Systèmes LLM, Évaluation RAG & Vision par Ordinateur"
   summary:
-    en: "Machine Learning Engineer with hands-on experience building evaluated LLM/RAG systems, agentic workflows, and 3D/medical computer vision pipelines across Paris and Beijing."
-    fr: "Ingénieur Machine Learning avec une expérience concrète en systèmes LLM/RAG évalués, pipelines agentiques et vision par ordinateur (3D et imagerie médicale) à Paris et Pékin."
+    en: "Machine Learning Engineer with hands-on LLM engineering and medical-image segmentation experience, from ML internships in Paris and Beijing."
+    fr: "Ingénieur Machine Learning avec une expérience concrète de l'ingénierie LLM et de la segmentation d'images médicales, acquise lors de stages ML à Paris et à Pékin."
 
 projects:
   - slug: "legal-rag-eval-fr"
     tier: "flagship"
-    dates: "2026-10 – present"
+    dates: "2026-10 – 2026-11"
     role:
-      en: "Solo author (built with AI coding assistant under owner's architecture & review gates)"
-      fr: "Auteur unique (développé avec assistant IA sous ma direction architecturale et mes jalons de revue)"
+      en: "Personal project (built with AI coding assistant under owner's architecture & review gates)"
+      fr: "Projet personnel (développé avec assistant IA sous ma direction architecturale et mes jalons de revue)"
     domains: ["LLM", "RAG", "Evaluation", "Backend", "DevOps"]
     skills:
       - "Python"
@@ -38,96 +39,101 @@ projects:
       - "nginx"
       - "GitHub Actions"
     title:
-      en: "Legal RAG: Cited Question Answering on French Labour Law & GDPR"
-      fr: "Legal RAG : Questions-Réponses sourcées sur le Code du travail et le RGPD"
+      en: "Legal RAG: Cited Question Answering on Labour Law & GDPR"
+      fr: "Legal RAG : réponses citées sur le droit du travail et le RGPD"
     summary_hr:
-      en: "Public bilingual legal Q&A service on French labour law and the GDPR. Every sentence cites an exact law passage, a code check removes uncited claims, and the service refuses when the law does not answer."
-      fr: "Service public bilingue de questions-réponses sur le Code du travail et le RGPD. Chaque phrase cite un passage exact de la loi, un contrôle de code supprime toute affirmation sans source, et le service refuse quand la loi ne répond pas."
+      en: "Public bilingual Q&A service on French labour law and the GDPR where every sentence cites an exact law passage and the system refuses when the law does not answer."
+      fr: "Service public bilingue sur le droit du travail et le RGPD où chaque phrase cite un passage exact de la loi et où le système refuse quand la loi ne répond pas."
     summary_tech:
-      en: "Indexed 12,136 chunks (bge-m3, PostgreSQL/pgvector) with a 130-question cluster-split evaluation set (~14 retrieval ablations), 3-layer refusal guardrails, validated LLM-as-a-judge (kappa 0.68), CI replay gate, PII masking, rate/cost caps, and hardened Docker/nginx VPS deployment."
-      fr: "Indexation de 12 136 passages (bge-m3, PostgreSQL/pgvector), jeu d'évaluation de 130 questions sans fuite (~14 ablations de recherche), garde-fous de refus à 3 niveaux, juge LLM validé sur labels manuels (kappa 0,68), porte CI de rejeu, masquage PII, plafonds de coût et déploiement VPS durci."
+      en: "Dense bge-m3 retrieval in PostgreSQL/pgvector selected across ~14 ablations on a 130-question cluster-split eval set (Recall@10 0.865, nDCG@10 0.746), with 3-layer hallucination guardrails, validated LLM-as-a-judge (86% claims supported), CI replay gate, and hardened Docker VPS deployment."
+      fr: "Recherche dense bge-m3 sous PostgreSQL/pgvector retenue parmi ~14 configurations sur 130 questions sans fuite (Recall@10 0,865, nDCG@10 0,746), garde-fous anti-hallucination à 3 niveaux, juge LLM validé (86 % des affirmations soutenues), porte CI et déploiement Docker durci."
+    details:
+      en:
+        - "Indexed 12,136 chunks with bge-m3 embeddings in PostgreSQL/pgvector and evaluated ~14 retrieval configurations (hybrid search, reranking, chunking) on a 130-question cluster-split benchmark (Recall@10 0.865, nDCG@10 0.746, Hit@5 82.8%)."
+        - "Added three hallucination guardrails (weak-retrieval refusal, model refusal, code-side citation check) tying citations to stored numbered legal units; a hand-validated LLM-as-a-judge (kappa 0.68) rated 86% of claims supported, with 47/50 answers citing a gold article."
+        - "Deployed publicly in FR/EN on an OVHcloud VPS with Docker Compose, nginx, Let's Encrypt HTTPS, CI replay gate, PII masking, rate limits, and a daily spend cap (~$0.0004 and 1.6 s median per answer)."
+      fr:
+        - "Indexation de 12 136 passages (embeddings bge-m3, PostgreSQL/pgvector) et comparaison d'environ 14 configurations de retrieval (hybride, reranking, découpage) sur 130 questions sans fuite (Recall@10 0,865, nDCG@10 0,746, Hit@5 82,8 %)."
+        - "Garde-fous anti-hallucination à 3 niveaux (refus sur recherche faible, refus du modèle, vérification de citation par code) sur des unités juridiques numérotées ; un LLM-as-a-judge validé manuellement (kappa 0,68) juge 86 % des affirmations soutenues (47/50 réponses citent le bon article)."
+        - "Déploiement public bilingue sur VPS OVHcloud avec Docker Compose, nginx, HTTPS Let's Encrypt, porte CI de rejeu, masquage PII, limites de débit et plafond quotidien (~0,0004 $ et 1,6 s médiane par réponse)."
     metrics:
       - label:
-          en: "Retrieval Recall@10 (held-out test)"
-          fr: "Rappel@10 en recherche (jeu test)"
-        value: "0.865 (nDCG@10 0.746, Hit@5 82.8%)"
+          en: "Retrieval (held-out test)"
+          fr: "Retrieval (jeu test)"
+        value: "Recall@10 0.865 · nDCG@10 0.746"
       - label:
-          en: "Supported claims (strict judge, test)"
-          fr: "Affirmations étayées (juge strict, test)"
-        value: "86% (195 claims, 47/50 cite gold article)"
+          en: "Supported claims (validated judge)"
+          fr: "Affirmations soutenues (juge validé)"
+        value: "86% (195 claims · 47/50 gold article)"
       - label:
           en: "Cost & median latency"
-          fr: "Coût et latence médiane"
-        value: "~$0.0004 / answer, 1.6 s median"
+          fr: "Coût & latence médiane"
+        value: "~$0.0004 / answer · 1.6 s"
       - label:
           en: "Load test (20 simulated visitors)"
-          fr: "Test de charge (20 visiteurs simulés)"
-        value: "664/681 served, 1.46 s median"
+          fr: "Test de charge (20 visiteurs)"
+        value: "664/681 served · 1.46 s median"
     links:
       github: "https://github.com/Labyrintbs/legal-rag-eval-fr"
       demo: "https://droit.hongmingfang.fr"
-    artifacts:
-      - id: "overview"
-        type: "markdown"
-        paths:
-          en: "content/projects/legal-rag-eval-fr/overview.en.md"
-          fr: "content/projects/legal-rag-eval-fr/overview.fr.md"
-        public: true
 
   - slug: "job-hunter"
     tier: "flagship"
     dates: "2026-08 – 2026-09"
     role:
-      en: "Solo author"
-      fr: "Auteur unique"
-    domains: ["LLM", "Agents", "Data Engineering", "Backend"]
+      en: "Personal project"
+      fr: "Projet personnel"
+    domains: ["LLM", "MCP", "Agents", "Backend"]
     skills:
       - "Python"
       - "FastAPI"
+      - "MCP"
       - "SQLite"
       - "Streamlit"
       - "Claude API"
       - "LaTeX"
       - "pytest"
     title:
-      en: "Job Hunter: LLM-Driven Job Search & Grounded CV Tailoring"
-      fr: "Job Hunter : Veille d'offres ML et adaptation de CV pilotées par LLM"
+      en: "Job Hunter: LLM-Driven Job Search & CV Tailoring System"
+      fr: "Job Hunter : recherche d'emploi et adaptation de CV par LLM"
     summary_hr:
-      en: "Automated job-search assistant that collects ML/AI postings across France and the EU, filters out mismatches, scores fit against a candidate profile, and drafts tailored LaTeX CVs without inventing experience."
-      fr: "Assistant automatisé de recherche d'emploi qui collecte les offres ML/IA en France et en Europe, filtre les offres hors cible, évalue l'adéquation au profil et prépare des CV LaTeX adaptés sans jamais inventer d'expérience."
+      en: "End-to-end job search pipeline indexing 14,000+ postings across 140+ ATS and job boards, scoring fit with an LLM judge, and tailoring LaTeX CVs strictly from verified experience."
+      fr: "Pipeline complet indexant 14 000+ offres sur 140+ ATS et jobboards, évaluant l'adéquation via un LLM-as-a-judge et adaptant des CV LaTeX uniquement à partir du contenu vérifié."
     summary_tech:
-      en: "17-source ingestion pipeline (~120 ATS company boards, WTTJ, LinkedIn, France Travail API, HelloWork) with per-source fault isolation, 3-tier cross-source deduplication, bilingual rule screening, LLM-as-a-judge scoring, grounded LaTeX CV reordering, FastAPI + Streamlit tracking dashboards, and cron watchdog."
-      fr: "Pipeline d'ingestion sur 17 sources (~120 plateformes ATS, WTTJ, LinkedIn, API France Travail, HelloWork) avec isolation des pannes, déduplication à 3 niveaux, pré-filtrage bilingue, juge LLM, réorganisation contrainte de CV LaTeX, tableaux de bord FastAPI + Streamlit et surveillance cron."
+      en: "Multi-source fault-isolated ingestion (14,000+ postings, 140+ boards) with 3-tier deduplication, bilingual rule pre-filtering, LLM-as-a-judge (4,000+ scored), constrained LaTeX CV tailoring (750+ CVs), an MCP server for AI-assisted setup, and FastAPI + SQLite tracking."
+      fr: "Ingestion multi-sources isolée (14 000+ offres, 140+ plateformes) avec déduplication à 3 niveaux, pré-filtrage par règles, LLM-as-a-judge (4 000+ évaluées), adaptation LaTeX contrainte (750+ CV), serveur MCP et tableau de bord FastAPI + SQLite."
+    details:
+      en:
+        - "Built a fault-isolated ingestion pipeline indexing 14,000+ postings across 140+ ATS career boards and job sites (WTTJ, LinkedIn, France Travail API, HelloWork) with 3-tier cross-source deduplication and bilingual rule pre-filtering."
+        - "Added an LLM-as-a-judge (4,000+ enriched postings scored) that filters weak matches and triggers automated LaTeX CV tailoring (750+ CVs generated) strictly restricted to verified CV bullets so nothing is invented."
+        - "Added an MCP server for AI-assisted setup and configuration, with scheduled runs, watchdog monitoring, and a FastAPI + SQLite dashboard (plus Streamlit funnel view) to track applications."
+      fr:
+        - "Pipeline d'ingestion isolé indexant 14 000+ offres sur 140+ ATS et jobboards (WTTJ, LinkedIn, API France Travail, HelloWork) avec déduplication à 3 niveaux et pré-filtrage bilingue par règles."
+        - "LLM-as-a-judge (4 000+ offres enrichies évaluées) filtrant les offres faibles et déclenchant l'adaptation automatique de CV LaTeX (750+ CV générés) strictement limitée au contenu vérifié."
+        - "Ajout d'un serveur MCP pour la configuration assistée par IA, avec exécutions planifiées, surveillance des pannes et tableau de bord FastAPI + SQLite (et entonnoir Streamlit)."
     metrics:
       - label:
-          en: "Postings indexed across 17 sources"
-          fr: "Offres indexées sur 17 sources"
-        value: "3,000+"
+          en: "Scale"
+          fr: "Volume"
+        value: "14,000+ postings · 140+ boards"
       - label:
-          en: "Enriched postings judged by LLM"
-          fr: "Offres enrichies évaluées par LLM"
-        value: "1,000+"
+          en: "LLM fit-judge"
+          fr: "Évaluations LLM-as-a-judge"
+        value: "4,000+ postings scored"
       - label:
-          en: "Grounded tailored CVs generated"
-          fr: "CV adaptés générés sans invention"
-        value: "200"
+          en: "Grounded CV tailoring"
+          fr: "CV LaTeX adaptés (sans invention)"
+        value: "750+ tailored CVs"
     links:
       github: "https://github.com/Labyrintbs/job-hunter"
       demo: null
-    artifacts:
-      - id: "overview"
-        type: "markdown"
-        paths:
-          en: "content/projects/job-hunter/overview.en.md"
-          fr: "content/projects/job-hunter/overview.fr.md"
-        public: true
 
   - slug: "prat-3d-registration"
     tier: "flagship"
     dates: "2025-11 – 2026-02"
     role:
-      en: "Solo researcher (Sorbonne University M1 research project)"
-      fr: "Chercheur unique (projet de recherche M1, Sorbonne Université)"
+      en: "Sorbonne University, PRAT research project"
+      fr: "Sorbonne Université, projet de recherche PRAT"
     domains: ["3D Vision", "Computer Vision", "Deep Learning", "Benchmarking"]
     skills:
       - "Python"
@@ -140,133 +146,135 @@ projects:
       - "Pandas"
       - "Matplotlib"
     title:
-      en: "Cross-Modality 3D Point Cloud Registration for Cultural Heritage"
-      fr: "Recalage de nuages de points 3D inter-modalités pour le patrimoine culturel"
+      en: "Image & Point Cloud Analysis for Art History (3D Registration)"
+      fr: "Analyse d'images et de nuages de points pour l'histoire de l'art"
     summary_hr:
-      en: "Systematic benchmark comparing classical geometric features (FPFH) and deep learning features (SpinNet) for aligning photogrammetry and laser scans of a 12-meter Edo-period wooden dragon relief from the Musée Cernuschi."
-      fr: "Benchmark systématique comparant des descripteurs géométriques classiques (FPFH) et appris (SpinNet) pour recaler des scans photogrammétriques et laser d'un bas-relief en bois japonais de 12 mètres du Musée Cernuschi."
+      en: "Coarse-to-fine 3D point cloud registration benchmark comparing geometric (FPFH) and learned (SpinNet) descriptors to align photogrammetry and laser scans of a 12-meter wooden dragon relief."
+      fr: "Benchmark de recalage 3D comparant un descripteur géométrique (FPFH) et un descripteur appris (SpinNet) pour aligner des scans photogrammétriques et laser d'un relief en bois de 12 mètres."
     summary_tech:
-      en: "Coarse-to-fine Open3D pipeline (mm-to-m normalization, voxel downsampling, FPFH/SpinNet/Combine descriptors, RANSAC + ICP) evaluated across 8 fragments × 4 keypoint ratios × 5 seeds (480 runs) using overlap-aware metrics (coverage@τ, trimmed RMSE, symmetric Chamfer) on NVIDIA V100."
-      fr: "Pipeline grossier-à-fin Open3D (normalisation mm→m, sous-échantillonnage voxel, descripteurs FPFH/SpinNet/Combine, RANSAC + ICP) évalué sur 8 fragments × 4 ratios × 5 graines (480 essais) avec métriques adaptées au recouvrement partiel (coverage@τ, RMSE tronquée, Chamfer symétrique) sur NVIDIA V100."
+      en: "Open3D coarse-to-fine pipeline (mm-to-m normalization, voxel downsampling, FPFH/SpinNet/Combine descriptors, RANSAC, ICP) evaluated across 480 runs on NVIDIA V100 using overlap-aware metrics (coverage@5mm, trimmed RMSE)."
+      fr: "Pipeline coarse-to-fine Open3D (normalisation mm→m, voxels, FPFH/SpinNet/Combine, RANSAC, ICP) évalué sur 480 essais sur NVIDIA V100 avec métriques de recouvrement partiel (coverage@5mm, RMSE tronquée)."
+    details:
+      en:
+        - "Built a coarse-to-fine point cloud registration pipeline in Open3D (scale normalization, voxel downsampling, FPFH and SpinNet feature extraction, RANSAC global alignment, ICP refinement) with no ground-truth correspondences."
+        - "Benchmarked FPFH, SpinNet (pretrained only on indoor 3DMatch), and naive concatenation across 8 fragments × 4 sampling ratios × 5 seeds (480 runs) on NVIDIA V100."
+        - "Showed SpinNet generalizes to cultural-heritage scans and succeeds on 5/7 alignable fragments (100% across seeds) where FPFH fails entirely on 4 of them, at 6.6× higher runtime; FPFH led on Tete G (98.6% cov@5mm in 7.5 s)."
+      fr:
+        - "Construction d'un pipeline de recalage coarse-to-fine sous Open3D (normalisation d'échelle, sous-échantillonnage voxel, FPFH et SpinNet, alignement global RANSAC, raffinement ICP) sans correspondances terrain."
+        - "Évaluation de FPFH, SpinNet (pré-entraîné uniquement sur des scènes d'intérieur 3DMatch) et de leur concaténation sur 8 fragments × 4 taux × 5 graines (480 essais) sur NVIDIA V100."
+        - "SpinNet généralise au patrimoine culturel et réussit sur 5 fragments sur 7 (100 % sur toutes les graines) là où FPFH échoue sur 4 d'entre eux, pour 6,6× plus de temps de calcul ; FPFH domine sur Tete G (98,6 % cov@5mm en 7,5 s)."
     metrics:
       - label:
-          en: "SpinNet cross-domain success (pretrained on indoor 3DMatch)"
-          fr: "Succès inter-domaine de SpinNet (pré-entraîné sur 3DMatch)"
-        value: "100% on 5/7 alignable fragments (FPFH: 0% on 4 of them)"
+          en: "SpinNet cross-domain success"
+          fr: "Succès inter-domaine SpinNet"
+        value: "100% on 5/7 fragments (6.6× runtime)"
       - label:
-          en: "Best single-fragment coverage@5mm (Tete G, FPFH)"
-          fr: "Meilleure couverture@5mm (Tete G, FPFH)"
-        value: "98.6% (7.5 s)"
+          en: "Best single-fragment coverage@5mm"
+          fr: "Meilleure couverture@5mm (Tete G)"
+        value: "98.6% (FPFH, 7.5 s)"
       - label:
-          en: "Speed vs. robustness trade-off (B1G, K=40%)"
-          fr: "Compromis vitesse / robustesse (B1G, K=40%)"
-        value: "FPFH 6.6× faster than SpinNet; naive Combine 11.7× slower in RANSAC"
+          en: "Benchmark scale"
+          fr: "Échelle du benchmark"
+        value: "480 runs (8 fragments × 4 K% × 5 seeds)"
     links:
       github: "https://github.com/Labyrintbs/PRAT-3D-registration"
       demo: null
     attribution:
       en: "3D scan data provided by the PLEMO 3D platform (Musée Cernuschi Dra-Gones heritage project); raw scans are not redistributed."
       fr: "Données 3D fournies par la plateforme PLEMO 3D (projet patrimonial Dra-Gones, Musée Cernuschi) ; les scans bruts ne sont pas redistribués."
-    artifacts:
-      - id: "overview"
-        type: "markdown"
-        paths:
-          en: "content/projects/prat-3d-registration/overview.en.md"
-          fr: "content/projects/prat-3d-registration/overview.fr.md"
-        public: true
 
   - slug: "nerf-pytorch"
     tier: "secondary"
     dates: "2025-04 – 2025-05"
     role:
-      en: "Course project (Sorbonne University, IG3D)"
-      fr: "Projet académique (Sorbonne Université, IG3D)"
+      en: "Sorbonne University, IG3D course project"
+      fr: "Sorbonne Université, projet du cours IG3D"
     domains: ["3D Vision", "Computer Graphics", "Deep Learning"]
     skills: ["Python", "PyTorch", "Blender", "NeRF"]
     title:
-      en: "NeRF Reproduction in PyTorch & Custom Blender Scene"
-      fr: "Reproduction de NeRF en PyTorch sur scène Blender personnalisée"
+      en: "NeRF Reproduction in PyTorch"
+      fr: "Reproduction de NeRF sous PyTorch"
     summary_hr:
-      en: "Reproduced Neural Radiance Fields (NeRF) in PyTorch, validated it via ablations on standard datasets, and adapted it to a custom 3D scene rendered in Blender."
-      fr: "Reproduction de Neural Radiance Fields (NeRF) en PyTorch, validation par ablations sur jeux de référence, puis adaptation à une scène 3D créée sous Blender."
+      en: "Reproduced NeRF (3D scene reconstruction from images) in PyTorch, validated by ablations on standard datasets, and applied to a custom Blender dataset by tuning sampling bounds to correct geometric distortions."
+      fr: "Reproduction de NeRF (reconstruction de scènes 3D à partir d'images) sous PyTorch, validée par des ablation studies sur des jeux standard et appliquée à un jeu Blender personnalisé en ajustant les sampling bounds pour corriger des distorsions géométriques."
     summary_tech:
-      en: "Implemented positional encoding, volumetric ray marching, and hierarchical sampling ablations in PyTorch; diagnosed and corrected geometric distortions on custom BlenderNeRF cameras by tuning near/far sampling bounds."
-      fr: "Implémentation de l'encodage positionnel, du lancer de rayons volumétrique et d'ablations en PyTorch ; diagnostic et correction de distorsions géométriques sur un jeu BlenderNeRF par réglage des bornes d'échantillonnage."
+      en: "Implemented positional encoding, volumetric ray marching, and hierarchical sampling ablations in PyTorch; tuned near/far sampling bounds on custom BlenderNeRF cameras to remove geometric distortions."
+      fr: "Implémentation de l'encodage positionnel, du lancer de rayons volumétrique et d'ablations sous PyTorch ; réglage des bornes near/far sur un jeu BlenderNeRF personnalisé pour corriger les distorsions géométriques."
+    details:
+      en:
+        - "Reproduced Neural Radiance Fields (NeRF) in PyTorch and validated performance via ablations on standard benchmarks."
+        - "Built a custom Blender-rendered 3D scene dataset and corrected geometric distortions by tuning near/far ray sampling bounds."
+      fr:
+        - "Reproduction de Neural Radiance Fields (NeRF) sous PyTorch et validation par études d'ablation sur jeux de référence."
+        - "Création d'un jeu de données 3D sous Blender et correction des distorsions géométriques par ajustement des bornes d'échantillonnage."
     metrics: []
     links:
       github: null
       demo: null
-    artifacts:
-      - id: "overview"
-        type: "markdown"
-        paths:
-          en: "content/projects/nerf-pytorch/overview.en.md"
-          fr: "content/projects/nerf-pytorch/overview.fr.md"
-        public: true
 
   - slug: "colorectal-polyps-digit"
     tier: "secondary"
     dates: "2025-02 – 2025-05"
     role:
-      en: "Course project (Sorbonne University, Projet DIGIT)"
-      fr: "Projet académique (Sorbonne Université, Projet DIGIT)"
+      en: "Sorbonne University, Projet DIGIT"
+      fr: "Sorbonne Université, projet DIGIT"
     domains: ["Medical Imaging", "Computer Vision", "Deep Learning"]
     skills: ["Python", "PyTorch", "VGG-19", "Transfer Learning", "Data Augmentation"]
     title:
-      en: "Deep Learning for Colorectal Polyp Classification"
-      fr: "Classification de polypes colorectaux par apprentissage profond"
+      en: "Deep Learning for Classification of Colorectal Polyps"
+      fr: "Apprentissage profond pour la classification des polypes colorectaux"
     summary_hr:
-      en: "Built a binary medical-image classifier (adenomatous vs. hyperplastic polyps) on a clinical colonoscopy dataset with strong class imbalance."
-      fr: "Développement d'un classifieur binaire d'imagerie médicale (polypes adénomateux vs hyperplasiques) sur un jeu clinique fortement déséquilibré."
+      en: "Classified colorectal polyps (adenomatous vs. hyperplastic) on the clinical POLAR dataset with a VGG-19 CNN using transfer learning and data augmentation against class imbalance (hyperplastic F1 from 0.148 to 0.351)."
+      fr: "Classification des polypes colorectaux (adénomateux ou hyperplasiques) par CNN VGG-19 sur le jeu clinique POLAR avec transfer learning et data augmentation contre le déséquilibre des classes (F1 hyperplasiques de 0,148 à 0,351)."
     summary_tech:
-      en: "Selected VGG-19 transfer learning after literature review, restructured the clinical POLAR dataset for label consistency, and combined targeted data augmentation with imbalance handling to more than double minority-class F1."
-      fr: "Sélection du transfert VGG-19 après état de l'art, restructuration du jeu clinique POLAR pour la cohérence des labels, et augmentation de données ciblée pour plus que doubler le score F1 de la classe minoritaire."
+      en: "Preprocessed and restructured the clinical POLAR dataset for label consistency, selected VGG-19 transfer learning, and applied targeted data augmentation to lift minority-class F1 from 0.148 to 0.351."
+      fr: "Prétraitement et restructuration du jeu clinique POLAR pour la cohérence des labels, transfert VGG-19 et augmentation de données ciblée faisant passer le F1 de la classe minoritaire de 0,148 à 0,351."
+    details:
+      en:
+        - "Preprocessed and restructured the clinical POLAR colonoscopy dataset to ensure label consistency."
+        - "Applied VGG-19 transfer learning with targeted data augmentation against severe class imbalance, lifting hyperplastic polyp F1 from 0.148 to 0.351."
+      fr:
+        - "Prétraitement et restructuration du jeu clinique POLAR pour assurer la cohérence des labels."
+        - "Transfer learning VGG-19 avec data augmentation ciblée contre le fort déséquilibre des classes, faisant passer le F1 des polypes hyperplasiques de 0,148 à 0,351."
     metrics:
       - label:
-          en: "Hyperplastic polyp F1 (minority class)"
-          fr: "F1 polypes hyperplasiques (classe minoritaire)"
+          en: "Hyperplastic polyp F1"
+          fr: "F1 polypes hyperplasiques"
         value: "0.148 → 0.351"
     links:
       github: null
       demo: null
-    artifacts:
-      - id: "overview"
-        type: "markdown"
-        paths:
-          en: "content/projects/colorectal-polyps-digit/overview.en.md"
-          fr: "content/projects/colorectal-polyps-digit/overview.fr.md"
-        public: true
 
   - slug: "french-cities-dalas"
     tier: "secondary"
     dates: "2025-02 – 2025-05"
     role:
-      en: "Pair course project (Sorbonne University, DALAS)"
-      fr: "Projet académique en binôme (Sorbonne Université, DALAS)"
+      en: "Sorbonne University, DALAS course project"
+      fr: "Sorbonne Université, projet du cours DALAS"
     domains: ["Data Science", "Explainable ML"]
     skills: ["Python", "Pandas", "scikit-learn", "PCA", "SHAP", "Web Scraping"]
     title:
       en: "What Makes a Great City to Live in France"
-      fr: "Facteurs d'attractivité des grandes villes françaises"
+      fr: "What Makes a Great City to Live in France"
     summary_hr:
-      en: "Multi-source data analysis across 20 major French cities identifying the economic and lifestyle drivers behind projected 2025 population growth."
-      fr: "Analyse multi-sources sur 20 grandes villes françaises identifiant les facteurs économiques et de cadre de vie associés à la dynamique démographique."
+      en: "Collected and standardized multi-source data (web scraping, APIs) on 20 major French cities into per-capita indicators, combining PCA, hierarchical clustering, and SHAP to show livability balances economic activity and lifestyle factors."
+      fr: "Collecte multi-sources (web scraping et API) sur 20 grandes villes françaises converties en indicateurs par habitant, puis ACP, hierarchical clustering et SHAP montrant l'équilibre entre activité économique et cadre de vie."
     summary_tech:
-      en: "Collected and merged urban indicators via web scraping and public APIs, normalized to per-capita metrics, and combined PCA, hierarchical clustering, and SHAP feature attribution to separate economic activity from lifestyle drivers."
-      fr: "Collecte et fusion d'indicateurs urbains par scraping et API publiques, normalisation par habitant, puis ACP, clustering hiérarchique et attribution SHAP pour distinguer activité économique et qualité de vie."
+      en: "Merged scraped and API urban datasets into per-capita indicators across 20 French cities; visualized distributions/correlations and combined PCA, hierarchical clustering, and SHAP feature attribution."
+      fr: "Fusion de données urbaines (scraping, API) en indicateurs par habitant sur 20 villes ; visualisation des corrélations et combinaison ACP, clustering hiérarchique et SHAP."
+    details:
+      en:
+        - "Collected and standardized multi-source urban data (web scraping and public APIs) across 20 major French cities into comparable per-capita indicators."
+        - "Combined PCA, hierarchical clustering, and SHAP feature attribution to separate economic activity from lifestyle-related livability drivers."
+      fr:
+        - "Collecte multi-sources (web scraping et API publiques) sur 20 grandes villes françaises converties en indicateurs par habitant comparables."
+        - "Combinaison d'une ACP, d'un clustering hiérarchique et d'une analyse SHAP pour distinguer activité économique et qualité de vie."
     metrics: []
     links:
       github: null
       demo: null
-    artifacts:
-      - id: "overview"
-        type: "markdown"
-        paths:
-          en: "content/projects/french-cities-dalas/overview.en.md"
-          fr: "content/projects/french-cities-dalas/overview.fr.md"
-        public: true
 
-# CV-level experience summaries only (strict NDA boundary — no internal company docs ingested).
+# CV-level experience summaries only (strict NDA boundary — synced with 1-page EN/FR CVs).
 experience:
   - slug: "dilitrust-2026"
     company: "DiliTrust"
@@ -274,20 +282,18 @@ experience:
     dates: "2026-03 – 2026-08"
     role:
       en: "Machine Learning Engineer Intern"
-      fr: "Stagiaire Ingénieur Machine Learning"
+      fr: "Stagiaire ingénieur Machine Learning"
     domains: ["LLM", "Agents", "Fine-Tuning", "RL"]
     skills: ["Qwen3.5-4B", "LangGraph", "LLM-as-a-Judge", "LoRA SFT", "GRPO", "Python"]
     highlights:
       en:
-        - "Evaluated Qwen3.5-4B for multilingual legal entity extraction; structured field-metadata prompting raised extraction precision by 1.6 points and context accuracy by 8.4 points."
-        - "Built a LangGraph critic-refiner agentic loop using a 9-category failure taxonomy, reaching 96.8% context accuracy while cutting inference time by 40.8% vs. the production model."
-        - "Diagnosed SFT overfitting on unseen labels and switched to GRPO reinforcement learning with a combined exact-match + LLM-judge reward, lifting in-distribution accuracy +8 points while achieving the best out-of-distribution generalization."
-        - "Implemented a metadata-generation pipeline mining annotation history with a held-out regression gate."
+        - "Engineered a structured prompt framework with field-level metadata for multilingual legal entity extraction with Qwen3.5-4B (+1.6 points precision, +8.4 points context accuracy), and built an automated LLM-as-judge loop that refines prompts, reaching 96.8% context accuracy and cutting inference time by 40.8% against production."
+        - "Fine-tuned Qwen3.5-4B with SFT and reinforcement learning (GRPO), lifting in-distribution accuracy 8 points above the out-of-box model with the best generalization to unseen labels of any fine-tuned variant."
+        - "Built a metadata-generation pipeline that mines user annotation history to improve per-field extraction guidance."
       fr:
-        - "Évaluation de Qwen3.5-4B pour l'extraction d'entités juridiques multilingues ; un cadre de prompts structurés avec métadonnées a augmenté la précision d'extraction de 1,6 pt et la précision contextuelle de 8,4 pts."
-        - "Conception d'une boucle agentique critique-raffineur sous LangGraph (taxonomie d'erreurs en 9 catégories), atteignant 96,8 % de précision contextuelle tout en réduisant le temps d'inférence de 40,8 %."
-        - "Diagnostic du surapprentissage SFT sur labels inédits, résolu par apprentissage par renforcement GRPO (récompense mixte correspondance exacte + juge LLM) : +8 pts en distribution et meilleure généralisation hors distribution."
-        - "Pipeline de génération automatique de métadonnées à partir de l'historique d'annotations avec porte anti-régression sur jeu retenu."
+        - "Conception d'un cadre de prompts structuré enrichi de métadonnées pour l'extraction d'entités juridiques multilingues avec Qwen3.5-4B (+1,6 pt de précision d'extraction, +8,4 pts de context accuracy), et d'une boucle automatisée LLM-as-a-judge atteignant 96,8 % de context accuracy avec un temps d'inférence réduit de 40,8 %."
+        - "Fine-tuning de Qwen3.5-4B par SFT et apprentissage par renforcement (GRPO) : +8 points d'accuracy in-distribution et meilleure généralisation aux labels inédits parmi toutes les variantes."
+        - "Pipeline de génération de métadonnées exploitant l'historique d'annotations utilisateurs pour améliorer automatiquement les consignes d'extraction."
 
   - slug: "deepwise-2023"
     company: "DeepWise"
@@ -295,16 +301,16 @@ experience:
     dates: "2023-03 – 2023-09"
     role:
       en: "AI Algorithm Intern, Medical Imaging"
-      fr: "Stagiaire Algorithmes IA, Imagerie Médicale"
+      fr: "Stagiaire en algorithmes d'IA (imagerie médicale)"
     domains: ["Medical Imaging", "Computer Vision", "Segmentation"]
     skills: ["PyTorch", "CT/CTA Segmentation", "Clinical Annotation", "Post-Processing"]
     highlights:
       en:
-        - "Extended bed and external-object CTA segmentation to full-body CT by annotating 300+ head CTA scans and pre-annotating 1,000+ non-enhanced CT scans with under 5% manual correction."
-        - "Trained a unified CTA + non-enhanced CT segmentation model reaching Dice scores of 0.93 / 0.76 with anatomical post-processing."
+        - "Improved CT bed and external-object segmentation with new aorta CTA data (Dice 0.88/0.72), then diagnosed out-of-distribution errors and trained a head-CTA model to pre-annotate 1,000+ non-enhanced CT scans (under 5% correction)."
+        - "Retrained a unified full-body CTA/CT model (Dice 0.93/0.76, unseen regions) with anatomical post-processing."
       fr:
-        - "Extension d'un modèle de segmentation CTA au scanner corps entier via l'annotation de 300+ scanners tête et la pré-annotation de 1 000+ scanners non injectés (< 5 % de correction manuelle)."
-        - "Entraînement d'un modèle unifié CTA + CT non injecté atteignant des scores Dice de 0,93 / 0,76 avec post-traitement anatomique."
+        - "Amélioration de la segmentation CT (table d'examen et objets externes) avec de nouveaux scans CTA aorte (Dice 0,88/0,72), puis diagnostic hors distribution et pré-annotation de 1 000+ CT sans injection (moins de 5 % de corrections)."
+        - "Réentraînement d'un modèle unifié corps entier CTA/CT (Dice 0,93/0,76) avec post-traitement anatomique."
 
   - slug: "orange-labs-2022"
     company: "Orange Labs International Center Beijing"
@@ -312,13 +318,11 @@ experience:
     dates: "2022-06 – 2022-09"
     role:
       en: "AI Algorithm Intern, Self-Supervised Speech Modeling"
-      fr: "Stagiaire Algorithmes IA, Modélisation Vocale Auto-Supervisée"
+      fr: "Stagiaire en algorithmes d'IA (modélisation de la parole auto-supervisée)"
     domains: ["Speech", "Self-Supervised Learning", "Distributed Training"]
     skills: ["PyTorch", "DDP", "HuBERT", "wav2vec", "GSLM"]
     highlights:
       en:
-        - "Benchmarked textless speech generation (GSLM) encoders (CPC, wav2vec, HuBERT) and neural vocoders (Tacotron2, WaveGlow)."
-        - "Trained a HuBERT encoder with PyTorch DDP on a 30 GB bilingual (EN/FR) corpus and analyzed cross-lingual French error modes."
+        - "Reproduced the full textless speech generation (GSLM) pipeline of self-supervised encoders and neural vocoders, training a HuBERT encoder with distributed training (DDP) on a self-built 30 GB bilingual corpus and analyzing English/French failure modes."
       fr:
-        - "Benchmark d'encodeurs auto-supervisés (CPC, wav2vec, HuBERT) et de vocodeurs neuronaux (Tacotron2, WaveGlow) pour la génération vocale sans texte (GSLM)."
-        - "Entraînement distribué (PyTorch DDP) d'un encodeur HuBERT sur un corpus bilingue EN/FR de 30 Go et analyse des erreurs inter-linguales en français."
+        - "Reproduction du pipeline complet de génération de parole sans texte (GSLM) avec encoders auto-supervisés et vocoders neuronaux, entraînement d'un encoder HuBERT en DDP sur un corpus bilingue de 30 Go et analyse des modes d'échec EN/FR."

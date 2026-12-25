@@ -1,0 +1,93 @@
+---
+import StudioLayout from '../layouts/StudioLayout.astro';
+import { localizePath, type Lang } from '../lib/content';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const otherLang: Lang = lang === 'en' ? 'fr' : 'en';
+---
+
+<StudioLayout
+  lang={lang}
+  title={lang === 'en' ? 'Privacy & Legal — Hongming Fang' : 'Confidentialité & Mentions légales — Hongming Fang'}
+  activeNav="privacy"
+  switchHref={localizePath(otherLang, '/privacy/')}
+>
+  {lang === 'en' ? (
+    <>
+      <h1 class="page-title">Privacy &amp; Legal Notice</h1>
+      <p class="page-lead">
+        This personal portfolio is static HTML with no cookies, no analytics, and no third-party trackers.
+      </p>
+
+      <section class="prose-section">
+        <h2>Publisher &amp; Hosting</h2>
+        <p>
+          Published by <strong>Hongming Fang</strong> (Paris, France). Contact via{' '}
+          <a href="https://linkedin.com/in/hongming-fang" target="_blank" rel="noopener">LinkedIn</a> or{' '}
+          <a href="https://github.com/Labyrintbs" target="_blank" rel="noopener">GitHub</a>.
+        </p>
+        <p>
+          Static pages hosted by <strong>GitHub Pages (GitHub, Inc.)</strong>, 88 Colin P Kelly Jr St, San Francisco, CA 94107, USA.
+          GitHub Pages may temporarily log visitor IP addresses for security and reliability under GitHub's own privacy statement.
+        </p>
+      </section>
+
+      <section class="prose-section">
+        <h2>Cookies &amp; Data Collection</h2>
+        <p>
+          This site sets no cookies, runs no advertising or analytics scripts, and collects no personal data.
+        </p>
+      </section>
+
+      <section class="prose-section">
+        <h2>Upcoming Interactive Portfolio Agent (Stage 4)</h2>
+        <p>
+          When the optional interactive Q&amp;A / Job Description Matcher is enabled on <code>api.hongmingfang.fr</code>,
+          visitor inputs will not be stored on our server; they will be processed via the DeepSeek official API (servers in China,
+          subject to the provider's terms) after local PII masking. Visitors will be reminded next to the input box not to paste
+          confidential or personal data.
+        </p>
+      </section>
+    </>
+  ) : (
+    <>
+      <h1 class="page-title">Confidentialité &amp; Mentions légales</h1>
+      <p class="page-lead">
+        Ce portfolio personnel est un site statique sans cookies, sans mesure d'audience et sans traceurs tiers.
+      </p>
+
+      <section class="prose-section">
+        <h2>Éditeur &amp; Hébergement</h2>
+        <p>
+          Édité par <strong>Hongming Fang</strong> (Paris, France). Contact via{' '}
+          <a href="https://linkedin.com/in/hongming-fang" target="_blank" rel="noopener">LinkedIn</a> ou{' '}
+          <a href="https://github.com/Labyrintbs" target="_blank" rel="noopener">GitHub</a>.
+        </p>
+        <p>
+          Pages statiques hébergées par <strong>GitHub Pages (GitHub, Inc.)</strong>, 88 Colin P Kelly Jr St, San Francisco, CA 94107, États-Unis.
+          GitHub Pages peut journaliser temporairement les adresses IP à des fins de sécurité selon sa propre politique de confidentialité.
+        </p>
+      </section>
+
+      <section class="prose-section">
+        <h2>Cookies &amp; Collecte de données</h2>
+        <p>
+          Ce site ne dépose aucun cookie, n'exécute aucun script d'analyse et ne collecte aucune donnée personnelle.
+        </p>
+      </section>
+
+      <section class="prose-section">
+        <h2>Futur Agent Portfolio interactif (Étape 4)</h2>
+        <p>
+          Lorsque l'assistant interactif sera activé sur <code>api.hongmingfang.fr</code>, aucune question ni offre collée ne sera conservée sur notre serveur ;
+          les requêtes seront traitées via l'API officielle DeepSeek (serveurs en Chine, soumis aux conditions du fournisseur) après masquage local des données personnelles.
+          Un rappel clair invitera les visiteurs à ne pas coller de données confidentielles ou personnelles.
+        </p>
+      </section>
+    </>
+  )}
+</StudioLayout>

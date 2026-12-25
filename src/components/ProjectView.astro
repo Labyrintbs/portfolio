@@ -1,0 +1,120 @@
+---
+import StudioLayout from '../layouts/StudioLayout.astro';
+import { getProjectImages, localizePath, type Lang, type ProjectItem } from '../lib/content';
+
+interface Props {
+  lang: Lang;
+  project: ProjectItem;
+}
+
+const { lang, project } = Astro.props;
+const images = getProjectImages(project.slug);
+
+const labels = {
+  en: {
+    back: '← Back to selected work',
+    overview: 'Overview',
+    technical: 'Technical architecture & methodology',
+    metrics: 'Measured results',
+    visuals: 'Selected figures',
+    stack: 'Tools & stack',
+    demo: 'Open live demo ↗',
+    github: 'View source on GitHub ↗',
+  },
+  fr: {
+    back: '← Retour aux projets',
+    overview: 'Présentation',
+    technical: 'Architecture technique et méthodologie',
+    metrics: 'Résultats mesurés',
+    visuals: 'Figures sélectionnées',
+    stack: 'Outils et technologies',
+    demo: 'Ouvrir la démo live ↗',
+    github: 'Voir le code sur GitHub ↗',
+  },
+}[lang];
+
+const otherLang: Lang = lang === 'en' ? 'fr' : 'en';
+---
+
+<StudioLayout
+  lang={lang}
+  title={`${project.title[lang]} — Hongming Fang`}
+  description={project.summary_hr[lang]}
+  activeNav="work"
+  switchHref={localizePath(otherLang, `/projects/${project.slug}/`)}
+>
+  <p style="margin:0 0 1.25rem; font-size:0.86rem;">
+    <a href={localizePath(lang, '/')}>{labels.back}</a>
+  </p>
+
+  <h1 class="page-title">{project.title[lang]}</h1>
+  <p class="section-kicker" style="margin-bottom:1.25rem;">
+    {project.dates} · {project.role[lang]}
+  </p>
+
+  <div class="rail-actions" style="margin-bottom:1.75rem;">
+    {project.links.demo && (
+      <a href={project.links.demo} target="_blank" rel="noopener" class="btn-primary">{labels.demo}</a>
+    )}
+    {project.links.github && (
+      <a href={project.links.github} target="_blank" rel="noopener" class="btn-secondary">{labels.github}</a>
+    )}
+  </div>
+
+  <section class="prose-section">
+    <h2>{labels.overview}</h2>
+    <p>{project.summary_hr[lang]}</p>
+  </section>
+
+  {project.metrics.length > 0 && (
+    <section class="prose-section">
+      <h2>{labels.metrics}</h2>
+      <div class="metrics-grid">
+        {project.metrics.map((m) => (
+          <div class="metric-box">
+            <div class="metric-value">{m.value}</div>
+            <div class="metric-label">{m.label[lang]}</div>
+          </div>
+        ))}
+      </div>
+    </section>
+  )}
+
+  <section class="prose-section">
+    <h2>{labels.technical}</h2>
+    <ul>
+      {project.details[lang].map((bullet) => (
+        <li>{bullet}</li>
+      ))}
+    </ul>
+  </section>
+
+  {images.length > 0 && (
+    <section class="prose-section">
+      <h2>{labels.visuals}</h2>
+      <div class="figure-grid two-col">
+        {images.map((img) => (
+          <figure class="figure-card">
+            <img src={img.src} alt={img.caption[lang]} loading="lazy" />
+            <figcaption>{img.caption[lang]}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </section>
+  )}
+
+  <section class="prose-section">
+    <h2>{labels.stack}</h2>
+    <div class="tag-row">
+      {project.skills.map((skill) => (
+        <span class="tag-chip">{skill}</span>
+      ))}
+    </div>
+  </section>
+
+  {project.attribution && (
+    <p style="font-size:0.84rem; font-style:italic; color:var(--muted); margin-top:2rem;">
+      {project.attribution[lang]}
+    </p>
+  )}
+</StudioLayout>

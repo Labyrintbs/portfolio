@@ -1,0 +1,57 @@
+# Personal updates & featured left-rail media slot for hongmingfang.fr.
+# To switch the left-rail featured slot from the synthetic 3D point cloud to a personal video clip:
+#   1. Place your compressed MP4 in public/media/clip.mp4 (and optional poster image)
+#   2. Change `mode: "synthetic_3d"` below to `mode: "video"` and set `src: "/media/clip.mp4"`.
+
+featured_slot:
+  mode: "synthetic_3d" # "synthetic_3d" | "video"
+  label:
+    en: "Interactive sketch"
+    fr: "Esquisse interactive"
+  caption:
+    en: "Synthetic 3D point cloud — move cursor"
+    fr: "Nuage de points 3D synthétique — déplacez le curseur"
+  video_src: null
+  video_poster: null
+
+updates:
+  - date:
+      en: "Dec 2026"
+      fr: "Déc 2026"
+    tag: "Site"
+    text:
+      en: "Building this portfolio and a read-only MCP server so visitors can query my projects directly."
+      fr: "Construction de ce portfolio et d'un serveur MCP en lecture seule pour interroger mes projets."
+    media: null
+
+  - date:
+      en: "Nov 2026"
+      fr: "Nov 2026"
+    tag: "Release"
+    text:
+      en: "Soft-launched droit.hongmingfang.fr — cited French labour law & GDPR Q&A on an OVH VPS."
+      fr: "Mise en ligne discrète de droit.hongmingfang.fr — Q&R sourcées sur le Code du travail et le RGPD."
+    link:
+      label:
+        en: "Open demo ↗"
+        fr: "Voir la démo ↗"
+      href: "https://droit.hongmingfang.fr"
+    media: null
+
+  - date:
+      en: "Photo slot"
+      fr: "Espace photo"
+    tag: "Photo"
+    text:
+      en: "Recent walks & travels — ready for your selected photos in public/media/."
+      fr: "Balades récentes et voyages — prêt pour vos photos sélectionnées dans public/media/."
+    media: null # Set to { type: "image", src: "/media/example.jpg", alt: "..." }
+
+  - date:
+      en: "Video slot"
+      fr: "Espace vidéo"
+    tag: "Video"
+    text:
+      en: "Short personal montage cut for a friend — ready for your compressed clip in public/media/."
+      fr: "Court montage personnel réalisé pour un ami — prêt pour votre clip compressé dans public/media/."
+    media: null # Set to { type: "video", src: "/media/clip.mp4", duration: "01:24" }

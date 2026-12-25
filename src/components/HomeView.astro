@@ -1,0 +1,156 @@
+---
+import StudioLayout from '../layouts/StudioLayout.astro';
+import { loadCatalog, localizePath, type Lang } from '../lib/content';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const catalog = loadCatalog();
+const flagship = catalog.projects.filter((p) => p.tier === 'flagship');
+const secondary = catalog.projects.filter((p) => p.tier === 'secondary');
+
+const labels = {
+  en: {
+    pageTitle: `${catalog.profile.name} — Machine Learning Engineer`,
+    selected: 'Selected work',
+    more: 'More projects & research',
+    brief: 'Brief',
+    detailed: 'Detailed',
+    lensHint: 'Quick overview or full CV-style bullets',
+    caseStudy: 'Case study →',
+    liveDemo: 'Live demo ↗',
+    code: 'GitHub ↗',
+    expLink: 'See education & 3 ML internships (DiliTrust, DeepWise, Orange Labs) →',
+  },
+  fr: {
+    pageTitle: `${catalog.profile.name} — Ingénieur Machine Learning`,
+    selected: 'Projets sélectionnés',
+    more: 'Autres projets et recherche',
+    brief: 'Court',
+    detailed: 'Détaillé',
+    lensHint: 'Aperçu rapide ou détails complets',
+    caseStudy: 'Étude de cas →',
+    liveDemo: 'Démo live ↗',
+    code: 'GitHub ↗',
+    expLink: 'Voir la formation et 3 stages ML (DiliTrust, DeepWise, Orange Labs) →',
+  },
+}[lang];
+---
+
+<StudioLayout
+  lang={lang}
+  title={labels.pageTitle}
+  activeNav="work"
+  switchHref={lang === 'en' ? '/fr/' : '/'}
+>
+  <div slot="topbar-right" style="display:flex; align-items:center; gap:0.65rem; flex-wrap:wrap;">
+    <span style="font-size:0.76rem; font-style:italic; color:var(--muted);">{labels.lensHint}</span>
+    <div class="lens-toggle" role="group" aria-label={labels.lensHint}>
+      <button type="button" class="lens-btn" data-lens="brief" aria-pressed="true">{labels.brief}</button>
+      <button type="button" class="lens-btn" data-lens="detailed" aria-pressed="false">{labels.detailed}</button>
+    </div>
+  </div>
+
+  <section aria-label={labels.selected}>
+    <div class="project-list">
+      {flagship.map((project) => (
+        <article class="project-story">
+          <div class="project-head">
+            <h2 class="project-title">
+              <a href={localizePath(lang, `/projects/${project.slug}/`)}>{project.title[lang]}</a>
+            </h2>
+            <span class="project-dates">{project.dates}</span>
+          </div>
+
+          <!-- Brief mode: concise 2-sentence overview + 1 headline metric -->
+          <div data-depth="brief">
+            <p class="project-summary">{project.summary_hr[lang]}</p>
+            <div class="project-footer" style="margin-top:0.5rem;">
+              {project.metrics[0] && (
+                <span class="metric-pill">
+                  {project.metrics[0].label[lang]}: {project.metrics[0].value}
+                </span>
+              )}
+              <div class="project-links">
+                <a href={localizePath(lang, `/projects/${project.slug}/`)}>{labels.caseStudy}</a>
+                {project.links.demo && (
+                  <a href={project.links.demo} target="_blank" rel="noopener">{labels.liveDemo}</a>
+                )}
+                {project.links.github && (
+                  <a href={project.links.github} target="_blank" rel="noopener">{labels.code}</a>
+                )}
+              </div>
+            </div>
+          </div>
+
+          <!-- Detailed mode: CV-aligned bullets + all measured metrics + skills -->
+          <div data-depth="detailed" class="hidden">
+            <ul style="margin:0.15rem 0 0.75rem; padding-left:1.15rem; display:flex; flex-direction:column; gap:0.45rem; font-size:0.94rem; line-height:1.62; color:var(--body);">
+              {project.details[lang].map((bullet) => (
+                <li>{bullet}</li>
+              ))}
+            </ul>
+            <div class="tag-row" style="margin:0.5rem 0 0.75rem;">
+              {project.metrics.map((m) => (
+                <span class="metric-pill">{m.label[lang]}: {m.value}</span>
+              ))}
+            </div>
+            <div class="project-footer">
+              <div class="tag-row" style="margin:0;">
+                {project.skills.slice(0, 6).map((s) => (
+                  <span class="tag-chip">{s}</span>
+                ))}
+              </div>
+              <div class="project-links">
+                <a href={localizePath(lang, `/projects/${project.slug}/`)}>{labels.caseStudy}</a>
+                {project.links.demo && (
+                  <a href={project.links.demo} target="_blank" rel="noopener">{labels.liveDemo}</a>
+                )}
+                {project.links.github && (
+                  <a href={project.links.github} target="_blank" rel="noopener">{labels.code}</a>
+                )}
+              </div>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="archive-section" aria-labelledby="more-heading">
+    <p id="more-heading" class="section-kicker">{labels.more}</p>
+    <div class="archive-list">
+      {secondary.map((project) => (
+        <div class="archive-row">
+          <a href={localizePath(lang, `/projects/${project.slug}/`)}>{project.title[lang]}</a>
+          <span class="archive-meta">
+            {project.domains[0]} · {project.metrics[0] ? project.metrics[0].value : project.dates.slice(0, 4)}
+          </span>
+        </div>
+      ))}
+    </div>
+    <p style="margin-top:1.75rem; font-size:0.9rem;">
+      <a href={localizePath(lang, '/about/')}>{labels.expLink}</a>
+    </p>
+  </section>
+
+  <script is:inline>
+    (function () {
+      const buttons = document.querySelectorAll('.lens-btn');
+      const briefEls = document.querySelectorAll('[data-depth="brief"]');
+      const detailedEls = document.querySelectorAll('[data-depth="detailed"]');
+      buttons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const mode = btn.getAttribute('data-lens');
+          buttons.forEach(function (b) {
+            b.setAttribute('aria-pressed', b.getAttribute('data-lens') === mode ? 'true' : 'false');
+          });
+          briefEls.forEach(function (el) { el.classList.toggle('hidden', mode !== 'brief'); });
+          detailedEls.forEach(function (el) { el.classList.toggle('hidden', mode !== 'detailed'); });
+        });
+      });
+    })();
+  </script>
+</StudioLayout>
