@@ -29,6 +29,12 @@ Entry template:
   - `python3 scripts/check_repo.py`: `0` privacy violations, all required assets present (`public/cv.pdf` 2 pages / 131 KB, 4 PRAT PNGs totaling 325 KB).
 - Commit: pending Stage 1 review gate.
 
+## 2026-12-26: Automated 1-page CV sync script and local git hook
+- Change: added `scripts/sync_cv.py` (regex-based privacy scrubbing, 1-page `pdflatex` verification with automatic gentle tightening retry for FR, `check_repo.py` gate, and safe git commit/push), `tests/test_sync_cv.py` (added to `.github/workflows/ci.yml`), and installed local `post-commit` hook in `job-hunter` (Option 1A).
+- Why: keep `https://hongmingfang.fr/cv.pdf` and `cv_fr.pdf` automatically synced whenever `cv_base_1page*.tex` is committed in `job-hunter`, without exposing personal contact details or work-permit status.
+- Measured effect: `python3 -m unittest discover -s tests` (2/2 pass), `scripts/check_repo.py` (0 violations), dry-run compiled both EN (`106,138 B`) and FR (`107,023 B`) cleanly to 1 page.
+- Commit: Stage 1 CV auto-sync commit.
+
 ## 2026-12-16: Stage 0 scaffold (`CLAUDE.md`, `.gitignore`, `content/projects.yaml`)
 - Change: locked D1 (GitHub Pages, public repo `Labyrintbs/portfolio`), D2 (Astro + `FR/EN`), D3 (Option 1 tiered, 3 flagship + 3 secondary + 3 CV-level internships; `CIORL` and `french-learn` excluded), and D4 (single bilingual `content/projects.yaml`). Created `CLAUDE.md`, `.gitignore`, and `content/projects.yaml` with zero personal contact info, third-party names, or NDA data.
 - Why: establish a single public-safe source of truth before initializing Astro (Stage 1) and MCP ingestion (Stage 2).
@@ -42,4 +48,10 @@ Entry template:
   - `npm run build` (`ASTRO_TELEMETRY_DISABLED=1`): 20 static HTML pages built in `4.05 s` (10 EN + 10 FR: Home, About, Updates, Privacy, and 6 project case studies).
   - `python3 scripts/check_repo.py`: `0` privacy violations, all required assets present (`public/cv.pdf` 2 pages / 131 KB, 4 PRAT PNGs totaling 325 KB).
 - Commit: pending Stage 1 review gate.
+
+## 2026-12-26: Automated 1-page CV sync script and local git hook
+- Change: added `scripts/sync_cv.py` (regex-based privacy scrubbing, 1-page `pdflatex` verification with automatic gentle tightening retry for FR, `check_repo.py` gate, and safe git commit/push), `tests/test_sync_cv.py` (added to `.github/workflows/ci.yml`), and installed local `post-commit` hook in `job-hunter` (Option 1A).
+- Why: keep `https://hongmingfang.fr/cv.pdf` and `cv_fr.pdf` automatically synced whenever `cv_base_1page*.tex` is committed in `job-hunter`, without exposing personal contact details or work-permit status.
+- Measured effect: `python3 -m unittest discover -s tests` (2/2 pass), `scripts/check_repo.py` (0 violations), dry-run compiled both EN (`106,138 B`) and FR (`107,023 B`) cleanly to 1 page.
+- Commit: Stage 1 CV auto-sync commit.
 
