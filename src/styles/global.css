@@ -209,6 +209,24 @@ a:hover {
   overflow: hidden;
 }
 
+.rail-photo-frame {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--page-bg);
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+}
+
+.rail-photo-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 42%;
+  transform: scale(1.55);
+  transform-origin: 50% 44%;
+}
+
 .featured-canvas {
   display: block;
   width: 100%;

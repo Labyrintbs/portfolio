@@ -84,8 +84,16 @@ const pageDesc = description ?? profile.summary[lang];
           </div>
         </div>
 
-        <!-- Featured Demo / Video Clip Slot + Updates (desktop rail; accessible via Updates nav on mobile) -->
+        <!-- Left-rail portrait photo + optional featured clip + Updates (desktop rail; Updates via top nav on mobile) -->
         <div class="rail-desktop-extras">
+          <div class="rail-photo-frame">
+            <img
+              src="/images/selfie_forest.jpg"
+              alt={lang === 'en' ? 'Hongming Fang on a forest footbridge' : 'Hongming Fang sur une passerelle en forêt'}
+              loading="eager"
+            />
+          </div>
+
           {updatesData.featured_slot.enabled !== false && (
             <div>
               <p class="rail-section-label">{updatesData.featured_slot.label[lang]}</p>
