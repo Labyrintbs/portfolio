@@ -127,6 +127,7 @@ class SyncCvTests(unittest.TestCase):
         self.assertEqual(proj["summary_hr"]["en"], "Brief 1-page summary indexing 14,000+ postings.")
         self.assertEqual(proj["details"]["en"], ["Detailed bullet A.", "Detailed bullet B."])
         self.assertEqual(merged["experience"][0]["role"]["en"], "ML Engineer Intern")
+        self.assertEqual(merged["experience"][0]["highlights_brief"]["en"], ["Short exp bullet 96.8%."])
         self.assertEqual(len(merged["experience"][0]["highlights"]["en"]), 2)
 
 

@@ -23,8 +23,8 @@ const t = {
     agentSoon: 'Ask / Match JD (soon)',
     updates: 'Updates',
     allNotes: 'All notes →',
-    navWork: 'Selected work',
-    navAbout: 'About & experience',
+    navWork: 'Overview',
+    navAbout: 'About & education',
     navUpdates: 'Updates',
     navPrivacy: 'Privacy & legal',
     footerNote: 'No cookies · No trackers · Static HTML',
@@ -36,8 +36,8 @@ const t = {
     agentSoon: 'Agent / Match offre (bientôt)',
     updates: 'Actualités',
     allNotes: 'Toutes les notes →',
-    navWork: 'Projets',
-    navAbout: 'Parcours',
+    navWork: 'Aperçu',
+    navAbout: 'Parcours & formation',
     navUpdates: 'Actualités',
     navPrivacy: 'Confidentialité & mentions',
     footerNote: 'Sans cookies · Sans traceurs · HTML statique',
@@ -148,7 +148,6 @@ const pageDesc = description ?? profile.summary[lang];
         <header class="main-topbar">
           <nav class="main-nav" aria-label="Main navigation">
             <a href={localizePath(lang, '/')} class={activeNav === 'work' ? 'active' : ''}>{t.navWork}</a>
-            <a href={localizePath(lang, '/about/')} class={activeNav === 'about' ? 'active' : ''}>{t.navAbout}</a>
             <a href={localizePath(lang, '/updates/')} class={activeNav === 'updates' ? 'active' : ''}>{t.navUpdates}</a>
           </nav>
           <slot name="topbar-right" />

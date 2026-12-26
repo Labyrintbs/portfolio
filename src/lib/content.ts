@@ -46,6 +46,10 @@ export interface ExperienceItem {
   role: LocalizedText;
   domains: string[];
   skills: string[];
+  highlights_brief: {
+    en: string[];
+    fr: string[];
+  };
   highlights: {
     en: string[];
     fr: string[];

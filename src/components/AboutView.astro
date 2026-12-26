@@ -1,98 +1,23 @@
 ---
-import StudioLayout from '../layouts/StudioLayout.astro';
-import { loadCatalog, localizePath, type Lang } from '../lib/content';
+import { localizePath, type Lang } from '../lib/content';
 
 interface Props {
   lang: Lang;
 }
 
 const { lang } = Astro.props;
-const catalog = loadCatalog();
-const otherLang: Lang = lang === 'en' ? 'fr' : 'en';
-
-const labels = {
-  en: {
-    title: 'About & Experience',
-    lead: catalog.profile.summary.en,
-    expHeading: 'Industry experience',
-    eduHeading: 'Education',
-    skillsHeading: 'Core areas',
-    sorbonneTitle: 'Master of Science in Computer Science (DIGIT)',
-    sorbonneSub: 'Sorbonne University · Paris, France · 2024 – 2026',
-    sorbonneNote: 'Graduated with Mention Très Bien (16.3/20 overall).',
-    beihangTitle: "Diplôme d'Ingénieur in Electronic Information",
-    beihangSub: 'École Centrale de Pékin, Beihang University · Beijing, China · 2017 – 2024',
-    beihangNote: 'CTI-accredited French engineering degree (joint Beihang – Groupe des Écoles Centrales program), with Bachelor & Master of Science degrees.',
-    languages: 'Languages: Mandarin (native), English (fluent, C1), French (professional working proficiency, B2).',
-  },
-  fr: {
-    title: 'Parcours & Expérience',
-    lead: catalog.profile.summary.fr,
-    expHeading: 'Expériences en entreprise',
-    eduHeading: 'Formation',
-    skillsHeading: 'Domaines clés',
-    sorbonneTitle: 'Master Informatique, parcours DIGIT',
-    sorbonneSub: 'Sorbonne Université · Paris, France · 2024 – 2026',
-    sorbonneNote: 'Mention Très Bien (16,3/20).',
-    beihangTitle: "Diplôme d'Ingénieur en Électronique et Informatique",
-    beihangSub: 'École Centrale de Pékin, Université de Beihang · Pékin, Chine · 2017 – 2024',
-    beihangNote: "Diplôme d'ingénieur français accrédité par la CTI (programme conjoint Beihang – Groupe des Écoles Centrales), avec licence et master en sciences.",
-    languages: 'Langues : mandarin (langue maternelle), anglais (courant, C1), français (niveau professionnel, B2).',
-  },
-}[lang];
+const target = `${localizePath(lang, '/')}#education`;
 ---
 
-<StudioLayout
-  lang={lang}
-  title={`${labels.title} — Hongming Fang`}
-  description={labels.lead}
-  activeNav="about"
-  switchHref={localizePath(otherLang, '/about/')}
->
-  <h1 class="page-title">{labels.title}</h1>
-  <p class="page-lead">{labels.lead}</p>
-
-  <section class="prose-section">
-    <h2>{labels.expHeading}</h2>
-    <div class="project-list" style="gap:2rem;">
-      {catalog.experience.map((exp) => (
-        <article class="project-story">
-          <div class="project-head">
-            <h3 class="project-title" style="font-size:1.2rem;">
-              {exp.company} — {exp.role[lang]}
-            </h3>
-            <span class="project-dates">{exp.dates}</span>
-          </div>
-          <div class="archive-meta">{exp.location}</div>
-          <ul>
-            {exp.highlights[lang].map((bullet) => (
-              <li>{bullet}</li>
-            ))}
-          </ul>
-          <div class="tag-row">
-            {exp.skills.map((s) => (
-              <span class="tag-chip">{s}</span>
-            ))}
-          </div>
-        </article>
-      ))}
-    </div>
-  </section>
-
-  <section class="prose-section" style="padding-top:1rem; border-top:1px solid var(--border);">
-    <h2>{labels.eduHeading}</h2>
-    <div class="project-list" style="gap:1.5rem;">
-      <div>
-        <div style="color:var(--heading); font-size:1.05rem;">{labels.sorbonneTitle}</div>
-        <div class="archive-meta">{labels.sorbonneSub}</div>
-        <p style="margin:0.35rem 0 0;">{labels.sorbonneNote}</p>
-      </div>
-      <div>
-        <div style="color:var(--heading); font-size:1.05rem;">{labels.beihangTitle}</div>
-        <div class="archive-meta">{labels.beihangSub}</div>
-        <p style="margin:0.35rem 0 0;">{labels.beihangNote}</p>
-      </div>
-    </div>
-    <p style="margin-top:1.5rem; font-size:0.92rem; color:var(--muted);">{labels.languages}</p>
-  </section>
-</StudioLayout>
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="refresh" content={`0;url=${target}`} />
+    <link rel="canonical" href={target} />
+    <title>Redirecting — Hongming Fang</title>
+  </head>
+  <body>
+    <p><a href={target}>Continue to overview →</a></p>
+  </body>
+</html>

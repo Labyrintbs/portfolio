@@ -354,7 +354,12 @@ def merge_cvs_into_catalog(
 
         for exp in catalog.get("experience", []):
             slug = exp["slug"]
+            e1 = parsed_1p[lang]["experience"].get(slug)
             e2 = parsed_2p[lang]["experience"].get(slug)
+            if "highlights_brief" not in exp:
+                exp["highlights_brief"] = {"en": [], "fr": []}
+            if e1 and e1["highlights"]:
+                exp["highlights_brief"][lang] = e1["highlights"]
             if e2:
                 exp["role"][lang] = e2["role"]
                 if e2["highlights"]:

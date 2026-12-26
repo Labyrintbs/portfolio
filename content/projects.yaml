@@ -333,6 +333,15 @@ experience:
         - "Conception d'un pipeline agentique automatisé avec LangGraph, où un LLM-as-a-judge, dans le rôle de critique, évalue la qualité des extractions selon une failure taxonomy de 9 catégories, puis affine itérativement les prompts d'un autre modèle. Résultat : une context accuracy de 96,8 % et un temps d'inférence réduit de 40,8 % par rapport au modèle de production."
         - "Fine-tuning de Qwen3.5-4B par SFT avec le prompt optimisé, puis diagnostic d'un surapprentissage : de bons gains in-distribution, mais une généralisation aux labels jamais vus inférieure à celle du modèle de base. Correction en fusionnant plusieurs sources de données et en passant à l'apprentissage par renforcement (GRPO), avec une fonction de récompense sur mesure combinant exact match et scoring par LLM-as-a-judge : l'accuracy in-distribution dépasse de 8 points celle du modèle de base, avec la meilleure généralisation aux labels jamais vus de toutes les variantes fine-tunées."
         - "Conception et implémentation d'un pipeline de génération de métadonnées qui exploite l'historique d'annotations des utilisateurs pour améliorer automatiquement les consignes d'extraction de chaque champ, avec un garde-fou d'évaluation held-out qui bloque toute régression."
+    highlights_brief:
+      en:
+        - "Engineered a structured prompt framework with field-level metadata for multilingual legal entity extraction with Qwen3.5-4B (+1.6 points precision, +8.4 points context accuracy), and built an automated LLM-as-judge loop that refines the prompts, reaching 96.8% context accuracy and cutting inference time by 40.8% against production."
+        - "Fine-tuned Qwen3.5-4B with SFT and reinforcement learning (GRPO), lifting in-distribution accuracy 8 points above the out-of-box model with the best generalization to unseen labels of any fine-tuned variant."
+        - "Built a metadata-generation pipeline that mines user annotation history to improve per-field extraction guidance."
+      fr:
+        - "Conception d'un cadre de prompts structuré enrichi de métadonnées pour l'extraction d'entités juridiques multilingues avec Qwen3.5-4B (+1,6 point d'extraction precision, +8,4 points de context accuracy), et d'une boucle automatisée où un LLM-as-a-judge affine les prompts. Résultat : une context accuracy de 96,8 % et un temps d'inférence réduit de 40,8 % par rapport au modèle de production."
+        - "Fine-tuning de Qwen3.5-4B par SFT et apprentissage par renforcement (GRPO) : l'accuracy in-distribution gagne 8 points sur le modèle de base, avec la meilleure généralisation aux labels jamais vus de toutes les variantes."
+        - "Conception et implémentation d'un pipeline de génération de métadonnées qui exploite l'historique d'annotations des utilisateurs pour améliorer automatiquement les consignes d'extraction."
   - slug: "deepwise-2023"
     company: "DeepWise"
     location: "Beijing, China"
@@ -358,6 +367,11 @@ experience:
         - "Amélioration d'un modèle de segmentation de la table d'examen et des objets externes, d'abord entraîné sur des données CTA des membres inférieurs, grâce à l'ajout de scans CTA de l'aorte nouvellement annotés, avec des scores Dice de 0,88/0,72."
         - "Extension du modèle au CT du corps entier : après le diagnostic d'une baisse de performance sur une anatomie out-of-distribution, annotation manuelle de plus de 300 CTA de la tête, puis pré-annotation de plus de 1 000 CT sans injection avec le modèle, nécessitant moins de 5 % de corrections manuelles."
         - "Réentraînement d'un modèle de segmentation unifié sur des données CTA et CT sans injection, à partir des cas d'échec observés, avec des scores Dice de 0,93/0,76 et une bonne généralisation à des régions du corps jamais vues. Ajout d'un post-traitement qui supprime les petites composantes connexes isolées selon les taux de calcification et la position des vaisseaux."
+    highlights_brief:
+      en:
+        - "Improved CT bed and external-object segmentation with new aorta CTA data (Dice 0.88/0.72), then diagnosed out-of-distribution errors and trained a head-CTA model to pre-annotate 1,000+ non-enhanced CT (under 5% correction). Retrained a unified full-body CTA/CT model (Dice 0.93/0.76, unseen regions) with post-processing."
+      fr:
+        - "Amélioration de la segmentation CT (table d'examen et objets externes) avec de nouveaux scans CTA aorte (Dice 0,88/0,72), puis diagnostic hors distribution et entraînement CTA tête pour pré-annoter 1 000+ CT sans injection (moins de 5 % de corrections). Réentraînement unifié corps entier CTA/CT (Dice 0,93/0,76) avec post-traitement."
   - slug: "orange-labs-2022"
     company: "Orange Labs International Center Beijing"
     location: "Beijing, China"
@@ -384,3 +398,8 @@ experience:
         - "Étude de la génération de parole sans texte (GSLM), avec comparaison d'encoders de représentations auto-supervisés (CPC, wav2vec, HuBERT) et de vocoders neuronaux (Tacotron2, WaveGlow) sur l'ensemble du pipeline."
         - "Entraînement d'un encoder auto-supervisé HuBERT en distributed data parallel (DDP), sur un corpus bilingue de 30 Go constitué à partir de CommonVoice et de Librispeech."
         - "Évaluation des performances inter-langues (anglais et français), avec identification de modes d'échec précis, notamment le traitement incorrect des sons uvulaires, qui limitait la généralisation au français."
+    highlights_brief:
+      en:
+        - "Studied the research papers on speech generation without text (GSLM) and reproduced its full pipeline of self-supervised encoders and neural vocoders, training a HuBERT encoder with distributed training (DDP) on a self-built 30GB bilingual corpus, and analyzing the English and French failure modes that limited generalization to French."
+      fr:
+        - "Reproduction du pipeline complet de génération de parole sans texte (GSLM) à partir des articles de recherche, avec des encoders auto-supervisés et des vocoders neuronaux, incluant l'entraînement d'un encoder HuBERT en distributed data parallel (DDP) sur un corpus bilingue de 30 Go construit sur mesure. Analyse des modes d'échec en anglais et en français qui limitaient la généralisation au français."

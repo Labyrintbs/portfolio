@@ -14,27 +14,43 @@ const secondary = catalog.projects.filter((p) => p.tier === 'secondary');
 const labels = {
   en: {
     pageTitle: `${catalog.profile.name} — Machine Learning Engineer`,
+    experience: 'Experience',
     selected: 'Selected work',
     more: 'More projects & research',
+    education: 'Education & languages',
     brief: 'Brief',
     detailed: 'Detailed',
-    lensHint: 'Quick overview or full CV-style bullets',
+    lensHint: '1-page summary or full details',
     caseStudy: 'Case study →',
     liveDemo: 'Live demo ↗',
     code: 'GitHub ↗',
-    expLink: 'See education & 3 ML internships (DiliTrust, DeepWise, Orange Labs) →',
+    sorbonneTitle: 'Master of Science in Computer Science (DIGIT)',
+    sorbonneSub: 'Sorbonne University · Paris, France · 2024 – 2026',
+    sorbonneNote: 'Graduated with Mention Très Bien (16.3/20 overall).',
+    beihangTitle: "Diplôme d'Ingénieur in Electronic Information",
+    beihangSub: 'École Centrale de Pékin, Beihang University · Beijing, China · 2017 – 2024',
+    beihangNote: 'CTI-accredited French engineering degree (joint Beihang – Groupe des Écoles Centrales program), with Bachelor & Master of Science degrees.',
+    languages: 'Languages: Mandarin (native), English (fluent, C1), French (professional working proficiency, B2).',
   },
   fr: {
     pageTitle: `${catalog.profile.name} — Ingénieur Machine Learning`,
+    experience: 'Expérience',
     selected: 'Projets sélectionnés',
     more: 'Autres projets et recherche',
+    education: 'Formation & langues',
     brief: 'Court',
     detailed: 'Détaillé',
-    lensHint: 'Aperçu rapide ou détails complets',
+    lensHint: 'Version 1 page ou détails complets',
     caseStudy: 'Étude de cas →',
     liveDemo: 'Démo live ↗',
     code: 'GitHub ↗',
-    expLink: 'Voir la formation et 3 stages ML (DiliTrust, DeepWise, Orange Labs) →',
+    sorbonneTitle: 'Master Informatique, parcours DIGIT',
+    sorbonneSub: 'Sorbonne Université · Paris, France · 2024 – 2026',
+    sorbonneNote: 'Mention Très Bien (16,3/20).',
+    beihangTitle: "Diplôme d'Ingénieur en Électronique et Informatique",
+    beihangSub: 'École Centrale de Pékin, Université de Beihang · Pékin, Chine · 2017 – 2024',
+    beihangNote: "Diplôme d'ingénieur français accrédité par la CTI (programme conjoint Beihang – Groupe des Écoles Centrales), avec licence et master en sciences.",
+    languages: 'Langues : mandarin (langue maternelle), anglais (courant, C1), français (niveau professionnel, B2).',
   },
 }[lang];
 ---
@@ -53,7 +69,48 @@ const labels = {
     </div>
   </div>
 
-  <section aria-label={labels.selected}>
+  <!-- 1. Industry Experience (first on Home, synced with 1-page Brief & 2-page Detailed CVs) -->
+  <section aria-labelledby="exp-heading" style="margin-bottom:3rem;">
+    <p id="exp-heading" class="section-kicker">{labels.experience}</p>
+    <div class="project-list" style="gap:1.85rem;">
+      {catalog.experience.map((exp) => (
+        <article class="project-story" style="gap:0.4rem;">
+          <div class="project-head">
+            <h2 class="project-title" style="font-size:1.25rem;">
+              {exp.company} — {exp.role[lang]}
+            </h2>
+            <span class="project-dates">{exp.dates}</span>
+          </div>
+          <div class="archive-meta">{exp.location}</div>
+
+          <div data-depth="brief">
+            <ul style="margin:0.2rem 0 0; padding-left:1.15rem; display:flex; flex-direction:column; gap:0.35rem; font-size:0.94rem; line-height:1.62; color:var(--body);">
+              {(exp.highlights_brief?.[lang]?.length ? exp.highlights_brief[lang] : exp.highlights[lang].slice(0, 1)).map((b) => (
+                <li>{b}</li>
+              ))}
+            </ul>
+          </div>
+
+          <div data-depth="detailed" class="hidden">
+            <ul style="margin:0.2rem 0 0.5rem; padding-left:1.15rem; display:flex; flex-direction:column; gap:0.42rem; font-size:0.94rem; line-height:1.62; color:var(--body);">
+              {exp.highlights[lang].map((b) => (
+                <li>{b}</li>
+              ))}
+            </ul>
+            <div class="tag-row" style="margin:0.35rem 0 0;">
+              {exp.skills.map((s) => (
+                <span class="tag-chip">{s}</span>
+              ))}
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- 2. Selected Flagship Projects -->
+  <section aria-labelledby="selected-heading" style="padding-top:2.25rem; border-top:1px solid var(--border);">
+    <p id="selected-heading" class="section-kicker">{labels.selected}</p>
     <div class="project-list">
       {flagship.map((project) => (
         <article class="project-story">
@@ -64,7 +121,6 @@ const labels = {
             <span class="project-dates">{project.dates}</span>
           </div>
 
-          <!-- Brief mode: concise 2-sentence overview + 1 headline metric -->
           <div data-depth="brief">
             <p class="project-summary">{project.summary_hr[lang]}</p>
             <div class="project-footer" style="margin-top:0.5rem;">
@@ -85,7 +141,6 @@ const labels = {
             </div>
           </div>
 
-          <!-- Detailed mode: CV-aligned bullets + all measured metrics + skills -->
           <div data-depth="detailed" class="hidden">
             <ul style="margin:0.15rem 0 0.75rem; padding-left:1.15rem; display:flex; flex-direction:column; gap:0.45rem; font-size:0.94rem; line-height:1.62; color:var(--body);">
               {project.details[lang].map((bullet) => (
@@ -119,6 +174,7 @@ const labels = {
     </div>
   </section>
 
+  <!-- 3. Secondary Archive Index -->
   <section class="archive-section" aria-labelledby="more-heading">
     <p id="more-heading" class="section-kicker">{labels.more}</p>
     <div class="archive-list">
@@ -131,9 +187,24 @@ const labels = {
         </div>
       ))}
     </div>
-    <p style="margin-top:1.75rem; font-size:0.9rem;">
-      <a href={localizePath(lang, '/about/')}>{labels.expLink}</a>
-    </p>
+  </section>
+
+  <!-- 4. Education & Languages (merged into Overview — zero duplication) -->
+  <section id="education" class="archive-section" aria-labelledby="edu-heading">
+    <p id="edu-heading" class="section-kicker">{labels.education}</p>
+    <div class="project-list" style="gap:1.4rem;">
+      <div>
+        <div style="color:var(--heading); font-size:1.05rem;">{labels.sorbonneTitle}</div>
+        <div class="archive-meta">{labels.sorbonneSub}</div>
+        <p style="margin:0.25rem 0 0; font-size:0.94rem; color:var(--body);">{labels.sorbonneNote}</p>
+      </div>
+      <div>
+        <div style="color:var(--heading); font-size:1.05rem;">{labels.beihangTitle}</div>
+        <div class="archive-meta">{labels.beihangSub}</div>
+        <p style="margin:0.25rem 0 0; font-size:0.94rem; color:var(--body);">{labels.beihangNote}</p>
+      </div>
+    </div>
+    <p style="margin-top:1.35rem; font-size:0.9rem; color:var(--muted);">{labels.languages}</p>
   </section>
 
   <script is:inline>
