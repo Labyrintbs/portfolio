@@ -83,6 +83,7 @@ class SyncCvTests(unittest.TestCase):
         self.assertNotIn(FAKE_MOBILE, cleaned)
         self.assertNotIn("user@example.test", cleaned)
         self.assertNotIn("Work permit", cleaned)
+        self.assertNotIn("ML Engineer summary EN.", cleaned)
         self.assertNotIn("Interpretability Based Dialog Policy Optimization of TOD", cleaned)
 
     def test_parse_and_merge_preserves_site_fields(self) -> None:

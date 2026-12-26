@@ -27,7 +27,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 PUBLIC_CONTACT_LINE = (
     r"    \small Paris, France $|$" "\n"
-    r"    \href{https://hongmingfang.fr}{hongmingfang.fr} $|$" "\n"
+    r"    \href{https://hongmingfang.fr}{\raisebox{-0.1\height}\faGlobe\ hongmingfang.fr} $|$" "\n"
     r"    \href{https://github.com/Labyrintbs}{\raisebox{-0.15\height}\faGithub\ github.com/Labyrintbs} $|$" "\n"
     r"    \href{https://linkedin.com/in/hongming-fang}{\raisebox{-0.2\height}\faLinkedin\ linkedin.com/in/hongming-fang} \\"
 )
@@ -399,6 +399,9 @@ def scrub_tex(tex: str) -> str:
 
     out = PERMIT_LINE_RE.sub("", out)
     out = re.sub(r"(\{(?:Seeking|Ingénieur)[^\n]*\})\s*\\\\\s*\n(\s*\\vspace)", r"\1\n\2", out)
+    # Remove the 2-line summary paragraph in the public 1-page PDF so both EN and FR fit cleanly without tight spacing.
+    out = re.sub(r"%SUMMARY-BEGIN.*?%SUMMARY-END(?:\s*\\vspace\{[^}]*\})?\n?", "", out, flags=re.DOTALL)
+    out = re.sub(r"\\vspace\{-5pt\}(\s*\\end\{center\})", r"\\vspace{1pt}\1", out, count=1)
     out = CIORL_BLOCK_RE.sub("\n", out)
 
     for pattern, label in LEAK_CHECKS:
@@ -441,14 +444,20 @@ def compile_one_page_pdf(tex_content: str, stem: str, pdflatex: str) -> bytes:
     if "(1 page," in log_text.replace("\n", ""):
         return pdf_bytes
 
-    tighter = tex_content.replace(r"\needspace{8\baselineskip}", "")
-    tighter = tighter.replace(r"\needspace{6\baselineskip}", "")
-    tighter = tighter.replace(r"\needspace{5\baselineskip}", "")
-    tighter = tighter.replace(r"\begin{document}", r"\setlist{itemsep=0pt,parsep=0pt}\linespread{0.95}\begin{document}", 1)
-    tighter = tighter.replace("bottom=0.2in", "bottom=0.15in")
-    pdf_bytes, log_text = _run_pdflatex(tighter, stem, pdflatex)
-    if "(1 page," in log_text.replace("\n", ""):
-        return pdf_bytes
+    # Step down font size cleanly via scrextend instead of overriding enumitem spacing,
+    # which collides with the template's negative \vspace{-5pt} list endings.
+    for size in ("9.6pt", "9.3pt", "9.0pt"):
+        candidate = tex_content.replace(r"\needspace{8\baselineskip}", "")
+        candidate = candidate.replace(r"\needspace{6\baselineskip}", "")
+        candidate = candidate.replace(r"\needspace{5\baselineskip}", "")
+        candidate = candidate.replace(
+            r"\begin{document}",
+            rf"\usepackage[fontsize={size}]{{scrextend}}" + "\n" + r"\begin{document}",
+            1,
+        )
+        pdf_bytes, log_text = _run_pdflatex(candidate, stem, pdflatex)
+        if "(1 page," in log_text.replace("\n", ""):
+            return pdf_bytes
 
     raise RuntimeError(f"Expected 1-page PDF for {stem}, but pdflatex still exceeded 1 page.")
 
