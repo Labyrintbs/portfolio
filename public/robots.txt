@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://hongmingfang.fr/sitemap.xml

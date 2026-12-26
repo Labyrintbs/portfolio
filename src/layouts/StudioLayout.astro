@@ -45,6 +45,24 @@ const t = {
 }[lang];
 
 const pageDesc = description ?? profile.summary[lang];
+const siteOrigin = (Astro.site?.toString() ?? 'https://hongmingfang.fr').replace(/\/$/, '');
+const canonicalUrl = `${siteOrigin}${Astro.url.pathname}`;
+const enUrl = lang === 'en' ? canonicalUrl : `${siteOrigin}${switchHref}`;
+const frUrl = lang === 'fr' ? canonicalUrl : `${siteOrigin}${switchHref}`;
+const ogImageUrl = `${siteOrigin}/og-card.png`;
+const personJsonLd = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: profile.name,
+  url: `${siteOrigin}/`,
+  jobTitle: 'Machine Learning Engineer',
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Paris',
+    addressCountry: 'FR',
+  },
+  sameAs: [profile.github, profile.linkedin],
+});
 ---
 
 <!doctype html>
@@ -54,6 +72,28 @@ const pageDesc = description ?? profile.summary[lang];
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
     <meta name="description" content={pageDesc} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="alternate" hreflang="en" href={enUrl} />
+    <link rel="alternate" hreflang="fr" href={frUrl} />
+    <link rel="alternate" hreflang="x-default" href={enUrl} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={profile.name} />
+    <meta property="og:locale" content={lang === 'fr' ? 'fr_FR' : 'en_US'} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={pageDesc} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={pageDesc} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    <script type="application/ld+json" set:html={personJsonLd} />
   </head>
   <body>
     <div class="studio-shell">
